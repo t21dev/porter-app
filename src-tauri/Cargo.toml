@@ -1,6 +1,6 @@
 [package]
 name = "porter-app"
-version = "0.8.5"
+version = "0.9.0"
 description = "Port monitor: see which process holds a port and stop it"
 authors = ["Porter App Contributors"]
 edition = "2021"

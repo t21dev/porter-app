@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-11-30
+
+### Added
+- Porter in 12 languages: English, Arabic, Bangla, Chinese (Simplified and
+  Traditional), French, German, Hindi, Japanese, Portuguese (Brazil), Spanish
+  and Urdu. The port advice is translated too. Settings › Appearance ›
+  Language picks one; System, the default, follows your computer's language.
+  The translations are drafts that need a native speaker's review; see
+  docs/translating.md to help.
+- A Port advice switch in Settings › Port list. Off, Porter is a plain port
+  list: no warning banner, Exposed view, risk or reach on rows.
+
+### Changed
+- How long a process has run and how much memory it uses are written in the
+  current language's units.
+- `porter audit --json` also gives each advice sentence as an English template
+  with its values (`text`), for tools that translate it.
+
 ## [0.8.5] - 2026-11-28
 
 ### Changed
