@@ -1,56 +1,56 @@
 {
-  "version": "0.8.5",
-  "date": "2026-11-28",
-  "page": "https://github.com/t21dev/porter-app/releases/tag/v0.8.5",
+  "version": "0.9.0",
+  "date": "2026-11-29",
+  "page": "https://github.com/t21dev/porter-app/releases/tag/v0.9.0",
   "assets": {
     "windows": {
-      "name": "Porter_0.8.5_x64-setup.exe",
-      "url": "https://github.com/t21dev/porter-app/releases/download/v0.8.5/Porter_0.8.5_x64-setup.exe",
-      "size": 3400988
+      "name": "Porter_0.9.0_x64-setup.exe",
+      "url": "https://github.com/t21dev/porter-app/releases/download/v0.9.0/Porter_0.9.0_x64-setup.exe",
+      "size": 3508166
     },
     "windowsMsi": {
-      "name": "Porter_0.8.5_x64_en-US.msi",
-      "url": "https://github.com/t21dev/porter-app/releases/download/v0.8.5/Porter_0.8.5_x64_en-US.msi",
-      "size": 5115904
+      "name": "Porter_0.9.0_x64_en-US.msi",
+      "url": "https://github.com/t21dev/porter-app/releases/download/v0.9.0/Porter_0.9.0_x64_en-US.msi",
+      "size": 5230592
     },
     "windowsPortable": {
-      "name": "Porter_0.8.5_x64_portable.zip",
-      "url": "https://github.com/t21dev/porter-app/releases/download/v0.8.5/Porter_0.8.5_x64_portable.zip",
-      "size": 5027694
+      "name": "Porter_0.9.0_x64_portable.zip",
+      "url": "https://github.com/t21dev/porter-app/releases/download/v0.9.0/Porter_0.9.0_x64_portable.zip",
+      "size": 5144109
     },
     "macArm": {
-      "name": "Porter_0.8.5_aarch64.dmg",
-      "url": "https://github.com/t21dev/porter-app/releases/download/v0.8.5/Porter_0.8.5_aarch64.dmg",
-      "size": 5319630
+      "name": "Porter_0.9.0_aarch64.dmg",
+      "url": "https://github.com/t21dev/porter-app/releases/download/v0.9.0/Porter_0.9.0_aarch64.dmg",
+      "size": 5431417
     },
     "macIntel": {
-      "name": "Porter_0.8.5_x64.dmg",
-      "url": "https://github.com/t21dev/porter-app/releases/download/v0.8.5/Porter_0.8.5_x64.dmg",
-      "size": 5459568
+      "name": "Porter_0.9.0_x64.dmg",
+      "url": "https://github.com/t21dev/porter-app/releases/download/v0.9.0/Porter_0.9.0_x64.dmg",
+      "size": 5568682
     },
     "appimage": {
-      "name": "Porter_0.8.5_amd64.AppImage",
-      "url": "https://github.com/t21dev/porter-app/releases/download/v0.8.5/Porter_0.8.5_amd64.AppImage",
-      "size": 83786232
+      "name": "Porter_0.9.0_amd64.AppImage",
+      "url": "https://github.com/t21dev/porter-app/releases/download/v0.9.0/Porter_0.9.0_amd64.AppImage",
+      "size": 83905016
     },
     "deb": {
-      "name": "Porter_0.8.5_amd64.deb",
-      "url": "https://github.com/t21dev/porter-app/releases/download/v0.8.5/Porter_0.8.5_amd64.deb",
-      "size": 5675918
+      "name": "Porter_0.9.0_amd64.deb",
+      "url": "https://github.com/t21dev/porter-app/releases/download/v0.9.0/Porter_0.9.0_amd64.deb",
+      "size": 5786528
     },
     "rpm": {
-      "name": "Porter-0.8.5-1.x86_64.rpm",
-      "url": "https://github.com/t21dev/porter-app/releases/download/v0.8.5/Porter-0.8.5-1.x86_64.rpm",
-      "size": 5679168
+      "name": "Porter-0.9.0-1.x86_64.rpm",
+      "url": "https://github.com/t21dev/porter-app/releases/download/v0.9.0/Porter-0.9.0-1.x86_64.rpm",
+      "size": 5791255
     },
     "flatpak": {
-      "name": "Porter_0.8.5_x86_64.flatpak",
-      "url": "https://github.com/t21dev/porter-app/releases/download/v0.8.5/Porter_0.8.5_x86_64.flatpak",
-      "size": 3261896
+      "name": "Porter_0.9.0_x86_64.flatpak",
+      "url": "https://github.com/t21dev/porter-app/releases/download/v0.9.0/Porter_0.9.0_x86_64.flatpak",
+      "size": 3359496
     },
     "checksums": {
       "name": "SHA256SUMS.txt",
-      "url": "https://github.com/t21dev/porter-app/releases/download/v0.8.5/SHA256SUMS.txt",
+      "url": "https://github.com/t21dev/porter-app/releases/download/v0.9.0/SHA256SUMS.txt",
       "size": 1543
     }
   }
