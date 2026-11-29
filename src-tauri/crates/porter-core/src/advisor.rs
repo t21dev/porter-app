@@ -8,7 +8,38 @@
 
 use crate::models::{Port, Protocol};
 use serde::Serialize;
+use std::collections::BTreeMap;
 use std::net::IpAddr;
+
+/// One sentence of advice as an English template and the values for its
+/// `{name}` fields. The desktop app translates `text` and then fills it in,
+/// so a translation can move the values around; the CLI shows it in English.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Msg {
+    pub text: &'static str,
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub values: BTreeMap<&'static str, String>,
+}
+
+impl Msg {
+    pub fn new(text: &'static str) -> Self {
+        Self { text, values: BTreeMap::new() }
+    }
+
+    pub fn with(mut self, name: &'static str, value: impl ToString) -> Self {
+        self.values.insert(name, value.to_string());
+        self
+    }
+
+    /// The English sentence with its values filled in.
+    pub fn render(&self) -> String {
+        let mut out = self.text.to_string();
+        for (name, value) in &self.values {
+            out = out.replace(&format!("{{{name}}}"), value);
+        }
+        out
+    }
+}
 
 /// How far a listening socket reaches, from its bind address.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -417,6 +448,31 @@ pub struct Advice {
     pub recommendation: String,
     /// Extra facts worth knowing (the Docker firewall bypass, an unknown owner).
     pub notes: Vec<String>,
+    /// The same purpose, recommendation and notes as templates, for the app
+    /// to translate.
+    pub text: AdviceText,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct AdviceText {
+    pub purpose: Msg,
+    pub recommendation: Msg,
+    pub notes: Vec<Msg>,
+}
+
+impl Advice {
+    fn new(service: Option<&'static Service>, kind: Kind, exposure: Exposure, risk: Risk, text: AdviceText) -> Self {
+        Advice {
+            service: service.map(|s| s.name),
+            kind,
+            purpose: text.purpose.render(),
+            exposure,
+            risk,
+            recommendation: text.recommendation.render(),
+            notes: text.notes.iter().map(Msg::render).collect(),
+            text,
+        }
+    }
 }
 
 /// Normalise a process name for matching: lowercase, no `.exe`.
@@ -478,18 +534,21 @@ pub fn advise(port: &Port) -> Advice {
     let exposure = Exposure::of(&port.ip_address);
     let service = identify(port);
     let kind = service.map_or(Unknown, |s| s.kind);
-    let mut notes = Vec::new();
+    let mut notes: Vec<Msg> = Vec::new();
 
-    let purpose = match service {
-        Some(s) => s.purpose.to_string(),
-        None => {
-            let by = port.process.as_ref().map_or(String::new(), |p| format!("Opened by {}. ", p.name));
-            if port.port >= 49152 {
-                format!("{by}A port from the dynamic range, picked at random, so it can change on each start.")
-            } else {
-                format!("{by}Porter has no notes on this port.")
-            }
+    // Whole sentences only, so every language can word them its own way.
+    let owner = port.process.as_ref().map(|p| p.name.clone());
+    let purpose = match (service, &owner) {
+        (Some(s), _) => Msg::new(s.purpose),
+        (None, Some(name)) if port.port >= 49152 => Msg::new(
+            "Opened by {process}. A port from the dynamic range, picked at random, so it can change on each start.",
+        )
+        .with("process", name),
+        (None, Some(name)) => Msg::new("Opened by {process}. Porter has no notes on this port.").with("process", name),
+        (None, None) if port.port >= 49152 => {
+            Msg::new("A port from the dynamic range, picked at random, so it can change on each start.")
         }
+        (None, None) => Msg::new("Porter has no notes on this port."),
     };
 
     // A UDP socket on a high port with nothing known about it is nearly always
@@ -497,53 +556,58 @@ pub fn advise(port: &Port) -> Advice {
     // which UDP keeps bound for replies. Not a server; don't raise an alarm.
     let ephemeral_udp = service.is_none() && port.protocol == Protocol::UDP && port.port >= 32768;
     if ephemeral_udp {
-        let by = port.process.as_ref().map_or("a program".to_string(), |p| p.name.clone());
-        return Advice {
-            service: None,
-            kind,
-            purpose: format!("Probably the socket {by} uses for its own outgoing traffic and replies, not a server."),
-            exposure,
-            risk: if exposure == Exposure::Local { Risk::Ok } else { Risk::Low },
-            recommendation: "Nothing to do unless you don't recognise the program.".to_string(),
-            notes: Vec::new(),
+        let purpose = match &owner {
+            Some(name) => {
+                Msg::new("Probably the socket {process} uses for its own outgoing traffic and replies, not a server.")
+                    .with("process", name)
+            }
+            None => Msg::new("Probably the socket a program uses for its own outgoing traffic and replies, not a server."),
         };
+        let risk = if exposure == Exposure::Local { Risk::Ok } else { Risk::Low };
+        let recommendation = Msg::new("Nothing to do unless you don't recognise the program.");
+        return Advice::new(None, kind, exposure, risk, AdviceText { purpose, recommendation, notes: Vec::new() });
     }
 
     let exposed_risk = service.and_then(|s| s.risk).unwrap_or(kind.exposed_risk());
     let (risk, recommendation) = match exposure {
-        Exposure::Local => (Risk::Ok, "Nothing to do. Only programs on this machine can connect.".to_string()),
+        Exposure::Local => (Risk::Ok, Msg::new("Nothing to do. Only programs on this machine can connect.")),
         _ => {
             let advice = service.and_then(|s| s.advice).unwrap_or(kind.exposed_advice());
             let risk = if exposure == Exposure::Private { exposed_risk.step_down() } else { exposed_risk };
-            (risk, advice.to_string())
+            (risk, Msg::new(advice))
         }
     };
 
     if port.process.is_none() && port.container.is_none() {
-        notes.push(
-            "Porter can't see which program owns this port. Run it as root or administrator to find out.".to_string(),
-        );
+        notes.push(Msg::new(NOTE_NO_OWNER));
     }
     if let Some(c) = &port.container {
-        if exposure == Exposure::All {
-            notes.push(format!(
-                "Published by container {} ({}). On Linux, Docker's port rules skip ufw and firewalld, so the firewall \
-                 won't block it. To keep it private, publish it as 127.0.0.1:{}:{}.",
-                c.name, c.image, port.port, c.container_port
-            ));
-        } else {
-            notes.push(format!("Published by container {} ({}).", c.name, c.image));
-        }
+        let note = if exposure == Exposure::All { NOTE_CONTAINER_BYPASS } else { NOTE_CONTAINER };
+        notes.push(
+            Msg::new(note)
+                .with("name", &c.name)
+                .with("image", &c.image)
+                .with("port", port.port)
+                .with("container_port", c.container_port),
+        );
     }
     if exposure == Exposure::All && risk >= Risk::Medium && port.container.is_none() {
-        notes.push("It accepts connections on every network this machine is on. A firewall may still block it; Porter doesn't read firewall rules.".to_string());
+        notes.push(Msg::new(NOTE_EVERY_NETWORK));
     }
     if port.protocol == Protocol::UDP && kind == Database {
-        notes.push("Over UDP, an exposed service like this can be used to amplify DDoS attacks.".to_string());
+        notes.push(Msg::new("Over UDP, an exposed service like this can be used to amplify DDoS attacks."));
     }
 
-    Advice { service: service.map(|s| s.name), kind, purpose, exposure, risk, recommendation, notes }
+    Advice::new(service, kind, exposure, risk, AdviceText { purpose, recommendation, notes })
 }
+
+/// Notes the app looks for by their template: it shows the container one as a
+/// fact of its own and leaves the network one out of the exposed list.
+pub const NOTE_NO_OWNER: &str =
+    "Porter can't see which program owns this port. Run it as root or administrator to find out.";
+pub const NOTE_CONTAINER: &str = "Published by container {name} ({image}).";
+pub const NOTE_CONTAINER_BYPASS: &str = "Published by container {name} ({image}). On Linux, Docker's port rules skip ufw and firewalld, so the firewall won't block it. To keep it private, publish it as 127.0.0.1:{port}:{container_port}.";
+pub const NOTE_EVERY_NETWORK: &str = "It accepts connections on every network this machine is on. A firewall may still block it; Porter doesn't read firewall rules.";
 
 #[cfg(test)]
 mod tests {
@@ -684,6 +748,23 @@ mod tests {
         assert!(a.purpose.contains("chrome.exe"));
         // The same number over TCP is a listener and gets the usual review.
         assert_eq!(advise(&port(52344, "0.0.0.0", Some("chrome.exe"))).risk, Risk::Medium);
+    }
+
+    #[test]
+    fn templates_render_to_the_english_text() {
+        let mut p = port(15432, "0.0.0.0", Some("docker-proxy"));
+        p.container = Some(container("postgres:16-alpine", 5432));
+        let a = advise(&p);
+        assert_eq!(a.text.notes[0].text, NOTE_CONTAINER_BYPASS);
+        assert_eq!(a.notes[0], a.text.notes[0].render());
+        assert!(!a.notes[0].contains('{'), "every field is filled: {}", a.notes[0]);
+        let b = advise(&port(7777, "0.0.0.0", Some("node.exe")));
+        assert_eq!(b.purpose, b.text.purpose.render());
+        let c = advise(&port(60001, "0.0.0.0", Some("app")));
+        assert_eq!(
+            c.purpose,
+            "Opened by app. A port from the dynamic range, picked at random, so it can change on each start."
+        );
     }
 
     #[test]
