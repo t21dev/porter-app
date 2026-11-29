@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { useCountUp } from '@/hooks/useCountUp';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n';
 
 type Variant = 'free' | 'occupied' | 'system';
 
@@ -53,9 +54,9 @@ export function StatsOverview({ free, occupied, system }: StatsOverviewProps) {
       style={{ '--i': 1 } as CSSProperties}
     >
       <div className="grid grid-cols-3 divide-x divide-border">
-        <StatsCard count={free} label="Free" variant="free" />
-        <StatsCard count={occupied} label="Occupied" variant="occupied" />
-        <StatsCard count={system} label="System" variant="system" />
+        <StatsCard count={free} label={t('Free')} variant="free" />
+        <StatsCard count={occupied} label={t('Occupied')} variant="occupied" />
+        <StatsCard count={system} label={t('System')} variant="system" />
       </div>
       <div
         className="flex h-[3px] w-full origin-left gap-px bg-border/60"

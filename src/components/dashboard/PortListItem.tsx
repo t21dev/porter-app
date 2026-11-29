@@ -6,6 +6,9 @@ import { cn, portKey } from '@/lib/utils';
 import { useAdviceStore } from '@/store/adviceStore';
 import { AdvicePanel } from './AdvicePanel';
 import { RiskChip, reachLabel } from './RiskChip';
+import { m, t } from '@/lib/i18n';
+import { useLanguageStore } from '@/store/languageStore';
+import { useScanStore } from '@/store/scanStore';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -31,20 +34,24 @@ interface PortListItemProps {
 }
 
 const statusStyles = {
-  free: { dot: 'bg-free', text: 'text-free', tint: 'bg-free/10', label: 'Free' },
-  occupied: { dot: 'bg-occupied', text: 'text-occupied', tint: 'bg-occupied/10', label: 'In use' },
-  system: { dot: 'bg-system', text: 'text-system', tint: 'bg-system/10', label: 'System' },
+  free: { dot: 'bg-free', text: 'text-free', tint: 'bg-free/10', label: m('Free') },
+  occupied: { dot: 'bg-occupied', text: 'text-occupied', tint: 'bg-occupied/10', label: m('In use') },
+  system: { dot: 'bg-system', text: 'text-system', tint: 'bg-system/10', label: m('System') },
 } as const;
 
 // Memoised: a poll returns the same object for a port that did not change, so
 // only rows whose port actually changed re-render.
 export const PortListItem = memo(function PortListItem({ port, onKill, isPinned = false, showPin = false, index = 0, onTogglePin }: PortListItemProps) {
+  // memo() skips the root's re-render, so the row follows the language itself.
+  useLanguageStore((st) => st.language);
   const isOccupied = port.status === 'occupied';
   const portType = getPortTypeInfo(port.port);
   const PortIcon = portType.icon;
   const s = statusStyles[port.status];
   const hasProcess = port.process && port.status !== 'free';
-  const advice = port.advice;
+  // With advice off the row is a plain one: no explanation, risk or reach.
+  const showAdvice = useScanStore((st) => st.showAdvice);
+  const advice = showAdvice ? port.advice : undefined;
   const container = port.container;
   const key = portKey(port);
   // Each row subscribes to its own open state, so a toggle re-renders two rows.
@@ -53,7 +60,7 @@ export const PortListItem = memo(function PortListItem({ port, onKill, isPinned 
   const panelId = `advice-${port.port}-${port.protocol}`;
   const flagged = advice && (advice.risk === 'high' || advice.risk === 'medium');
   // The advisor knows containers and processes; the static table knows only numbers.
-  const service = advice?.service ?? portType.label;
+  const service = port.advice?.service ?? portType.label;
 
   const main = (
     <>
@@ -66,11 +73,11 @@ export const PortListItem = memo(function PortListItem({ port, onKill, isPinned 
       <div className="flex w-[118px] shrink-0 items-center gap-1.5 text-muted-foreground">
         <PortIcon className="h-3.5 w-3.5 shrink-0 text-subtle" strokeWidth={1.75} />
         {port.protocol === 'UDP' && <span className="shrink-0 font-mono text-[10.5px] text-subtle">UDP</span>}
-        <span className="truncate text-[12.5px]">{service}</span>
+        <span className="truncate text-[12.5px]">{t(service)}</span>
         {isPinned && showPin && (
           <Pin
             className="h-3 w-3 shrink-0 rotate-45 fill-current text-subtle"
-            aria-label="Pinned"
+            aria-label={t('Pinned')}
           />
         )}
       </div>
@@ -130,7 +137,7 @@ export const PortListItem = memo(function PortListItem({ port, onKill, isPinned 
           onClick={() => toggle(key)}
           aria-expanded={open}
           aria-controls={panelId}
-          title={open ? 'Hide advice' : 'Why is this open?'}
+          title={open ? t('Hide advice') : t('Why is this open?')}
           className="flex h-full min-w-0 flex-1 items-center gap-3 text-left focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/50 rounded-md"
         >
           {main}
@@ -144,7 +151,7 @@ export const PortListItem = memo(function PortListItem({ port, onKill, isPinned 
         flagged ? (
           <RiskChip risk={advice.risk} />
         ) : (
-          <span className="shrink-0 whitespace-nowrap text-[11.5px] text-subtle">{reachLabel[advice.exposure]}</span>
+          <span className="shrink-0 whitespace-nowrap text-[11.5px] text-subtle">{t(reachLabel[advice.exposure])}</span>
         )
       )}
 
@@ -156,7 +163,7 @@ export const PortListItem = memo(function PortListItem({ port, onKill, isPinned 
           s.tint
         )}
       >
-        {s.label}
+        {t(s.label)}
       </span>
 
       {/* Pin: on hover or keyboard focus, so the row stays calm at rest */}
@@ -164,9 +171,9 @@ export const PortListItem = memo(function PortListItem({ port, onKill, isPinned 
         <button
           type="button"
           onClick={() => onTogglePin(port.port)}
-          aria-label={isPinned ? `Unpin port ${port.port}` : `Pin port ${port.port}`}
+          aria-label={isPinned ? t('Unpin port {port}', { port: port.port }) : t('Pin port {port}', { port: port.port })}
           aria-pressed={isPinned}
-          title={isPinned ? 'Unpin' : 'Pin to the top'}
+          title={isPinned ? t('Unpin') : t('Pin to the top')}
           className={cn(
             'flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-subtle',
             'opacity-0 transition-[opacity,background-color,color,scale] duration-150 ease-out',
@@ -189,8 +196,8 @@ export const PortListItem = memo(function PortListItem({ port, onKill, isPinned 
             <AlertDialogTrigger asChild>
               <button
                 type="button"
-                aria-label={`Kill ${port.process.name} on port ${port.port}`}
-                title="Kill process"
+                aria-label={t('Kill {process} on port {port}', { process: port.process.name, port: port.port })}
+                title={t('Kill process')}
                 className="flex h-7 w-7 items-center justify-center rounded-md text-subtle transition-[background-color,color,scale] duration-150 ease-out hover:bg-destructive/10 hover:text-destructive focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-destructive/40 active:scale-90"
               >
                 <X className="h-3.5 w-3.5" strokeWidth={2} />
@@ -198,7 +205,7 @@ export const PortListItem = memo(function PortListItem({ port, onKill, isPinned 
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>Kill process?</AlertDialogTitle>
+                <AlertDialogTitle>{t('Kill process?')}</AlertDialogTitle>
                 <AlertDialogDescription asChild>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between rounded-lg border border-border bg-background px-3 py-2.5">
@@ -206,20 +213,20 @@ export const PortListItem = memo(function PortListItem({ port, onKill, isPinned 
                         {port.process.name}
                       </span>
                       <span className="shrink-0 font-mono text-[12px] text-subtle tabular">
-                        PID {port.process.pid} · :{port.port}
+                        {t('PID {pid}', { pid: port.process.pid })} · :{port.port}
                       </span>
                     </div>
-                    <p>The process will be terminated immediately. Unsaved work in it may be lost.</p>
+                    <p>{t('The process will be terminated immediately. Unsaved work in it may be lost.')}</p>
                   </div>
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogCancel>{t('Cancel')}</AlertDialogCancel>
                 <AlertDialogAction
                   onClick={() => onKill(port.process!.pid)}
                   className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                 >
-                  Kill process
+                  {t('Kill process')}
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>

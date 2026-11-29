@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Search, X } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import { t } from '@/lib/i18n';
 
 interface SearchBarProps {
   value: string;
@@ -8,7 +9,7 @@ interface SearchBarProps {
   placeholder?: string;
 }
 
-export function SearchBar({ value, onChange, placeholder = 'Search by port, process or container' }: SearchBarProps) {
+export function SearchBar({ value, onChange, placeholder }: SearchBarProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
   // "/" focuses search from anywhere; Escape clears it.
@@ -36,7 +37,7 @@ export function SearchBar({ value, onChange, placeholder = 'Search by port, proc
       <Input
         ref={inputRef}
         type="text"
-        placeholder={placeholder}
+        placeholder={placeholder ?? t('Search by port, process or container')}
         value={value}
         onChange={handleChange}
         onKeyDown={(e) => {
@@ -46,7 +47,7 @@ export function SearchBar({ value, onChange, placeholder = 'Search by port, proc
           }
         }}
         className="pl-9 pr-10 font-mono tabular placeholder:font-sans"
-        aria-label="Search ports"
+        aria-label={t('Search ports')}
       />
       {value ? (
         <button
@@ -55,7 +56,7 @@ export function SearchBar({ value, onChange, placeholder = 'Search by port, proc
             onChange('');
             inputRef.current?.focus();
           }}
-          aria-label="Clear search"
+          aria-label={t('Clear search')}
           className="absolute right-2 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded text-subtle transition-colors duration-150 hover:bg-accent hover:text-foreground animate-in fade-in zoom-in-75"
         >
           <X className="h-3.5 w-3.5" />

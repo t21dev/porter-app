@@ -1,3 +1,5 @@
+import type { Msg } from '@/lib/i18n';
+
 export type PortStatus = 'free' | 'occupied' | 'system';
 export type Protocol = 'TCP' | 'UDP';
 
@@ -36,6 +38,12 @@ export interface Advice {
   risk: Risk;
   recommendation: string;
   notes: string[];
+  /** The same sentences as English templates, to show with `tm()`. */
+  text: {
+    purpose: Msg;
+    recommendation: Msg;
+    notes: Msg[];
+  };
 }
 
 /** The port list carries only pid and name. The rest comes from

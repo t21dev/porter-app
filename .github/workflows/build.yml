@@ -43,6 +43,12 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
+      # Every language in src/locales/ parses, keeps its placeholders and has
+      # no texts the code no longer shows (docs/translating.md).
+      - name: Check translations (Ubuntu only)
+        if: matrix.platform == 'ubuntu-22.04'
+        run: npm run check:i18n -- --strict
+
       - name: Build Tauri app
         run: npm run tauri build
 

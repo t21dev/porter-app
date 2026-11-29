@@ -2,6 +2,7 @@ import { useState, useEffect, type ReactNode } from 'react';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { isMac } from '@/lib/platform';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n';
 
 const appWindow = getCurrentWindow();
 
@@ -45,7 +46,7 @@ export function TitleBar({ children, pulseKey }: TitleBarProps) {
           />
           <span className="relative h-1.5 w-1.5 rounded-full bg-free" />
         </span>
-        <span className="text-[11px] font-medium text-subtle">Live</span>
+        <span className="text-[11px] font-medium text-subtle">{t('Live')}</span>
       </div>
 
       <div className="flex items-center h-full">
@@ -53,13 +54,13 @@ export function TitleBar({ children, pulseKey }: TitleBarProps) {
 
         {!isMac && (
           <div className="flex items-center h-full border-l border-border/70">
-            <WindowButton label="Minimize" onClick={() => appWindow.minimize()}>
+            <WindowButton label={t('Minimize')} onClick={() => appWindow.minimize()}>
               <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden>
                 <path d="M1 5.5h8" stroke="currentColor" strokeWidth="1" />
               </svg>
             </WindowButton>
             <WindowButton
-              label={isMaximized ? 'Restore' : 'Maximize'}
+              label={isMaximized ? t('Restore') : t('Maximize')}
               onClick={() => appWindow.toggleMaximize()}
             >
               {isMaximized ? (
@@ -73,7 +74,7 @@ export function TitleBar({ children, pulseKey }: TitleBarProps) {
                 </svg>
               )}
             </WindowButton>
-            <WindowButton label="Close" onClick={() => appWindow.close()} danger>
+            <WindowButton label={t('Close')} onClick={() => appWindow.close()} danger>
               <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden>
                 <path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" strokeWidth="1" />
               </svg>

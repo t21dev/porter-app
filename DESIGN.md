@@ -116,6 +116,7 @@ The CLI (`src-tauri/crates/porter-cli`) follows the same principles in a termina
 ## Typography
 
 - **Families** (`@theme`, `index.css:63-64`): `font-sans` is Geist Variable, `font-mono` is Geist Mono Variable, both bundled via `@fontsource-variable` (`index.css:5-6`). No web font requests.
+- **Other scripts**: Geist covers Latin, Greek and Cyrillic. Bengali, Devanagari, Arabic, Urdu and CJK fall back to the system UI font through `system-ui` (Segoe UI and its script fonts on Windows, SF on macOS, Noto through fontconfig on Linux). `<html lang>` is set to the current language, so CJK picks Japanese or Chinese glyphs correctly. No web fonts are added for them.
 - **Body** (`index.css:199-206`): `antialiased`, `font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1`, `user-select: none` on the body (inputs re-enable it).
 - **Sizes** are arbitrary pixel values, not the Tailwind scale. The set in use:
 
@@ -208,6 +209,7 @@ Reuse these class patterns. Copy from the referenced line rather than retyping.
 - **Skeleton** (`PortScanLoader.tsx:4-25`): mirrors row geometry with `bg-elevated` bars at 100, 70 and 50% opacity and a `via-foreground/[0.035]` shimmer.
 - **Dialog and alert dialog** (`dialog.tsx:39`, `alert-dialog.tsx:35`): `max-w-md rounded-xl border bg-popover p-6 gap-5 shadow-float`. Destructive confirms show the target in an inset well (`rounded-lg border bg-background px-3 py-2.5`) and style the action `bg-destructive text-destructive-foreground` (`PortListItem.tsx:139-165`). Footer buttons are right-aligned, cancel first.
 - **Dropdown** (`dropdown-menu.tsx:66`): `rounded-xl border bg-popover p-1 shadow-float`.
+- **Select dropdown** (`PortSettings.tsx`, `LanguageSetting`): a trigger `h-8 max-w-[260px] rounded-md border bg-background px-2.5 text-[12.5px]` with a 14px `ChevronDown` in `text-subtle`, `hover:bg-accent` and `data-[state=open]:bg-accent`, opening the Dropdown with a `DropdownMenuRadioGroup` of 12.5px radio items. Use it for a choice of more than four options; four or fewer use a segmented radio group like Interface size.
 - **Toast** (`toast.tsx:26-33`): bottom right, max 360px, `rounded-xl border bg-popover shadow-float`. The destructive variant keeps the neutral surface and colours only the title and border.
 
 ## Theming rules
@@ -258,3 +260,4 @@ Don't:
 - [ ] Transitions use the token easings and listed durations; reduced motion is handled.
 - [ ] Every interactive element has a visible focus ring, an accessible name, and its state in ARIA.
 - [ ] Status colours used only for port status, warning (`occupied`) or success (`free`).
+- [ ] Every visible string, aria-label, title and toast goes through `t()`, `tn()` or `tx()` from `src/lib/i18n.ts` (module-level labels use `m()`); see docs/translating.md. Check it with a long language (German) and a non-Latin one (Bengali or Japanese): nothing clips or overflows.

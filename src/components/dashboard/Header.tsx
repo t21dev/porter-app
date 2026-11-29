@@ -5,6 +5,7 @@ import { PortSettings } from './PortSettings';
 import { AboutDialog } from './AboutDialog';
 import { UpdateNotice } from './UpdateNotice';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n';
 
 interface HeaderProps {
   onRefresh: () => void;
@@ -26,8 +27,8 @@ export function Header({ onRefresh, isRefreshing }: HeaderProps) {
         size="icon"
         onClick={onRefresh}
         disabled={isRefreshing}
-        aria-label="Refresh ports"
-        title="Refresh"
+        aria-label={t('Refresh ports')}
+        title={t('Refresh')}
       >
         <RefreshCw
           className={cn('h-[15px] w-[15px]', isRefreshing && 'animate-spin')}
@@ -39,8 +40,8 @@ export function Header({ onRefresh, isRefreshing }: HeaderProps) {
         variant="ghost"
         size="icon"
         onClick={toggleTheme}
-        aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-        title={isDark ? 'Light theme' : 'Dark theme'}
+        aria-label={isDark ? t('Switch to light theme') : t('Switch to dark theme')}
+        title={isDark ? t('Light theme') : t('Dark theme')}
         className="relative overflow-hidden"
       >
         <Sun

@@ -1,6 +1,7 @@
 import { ShieldAlert, ArrowUpRight } from 'lucide-react';
 import { invoke } from '@tauri-apps/api/core';
 import { useState, useEffect } from 'react';
+import { t, tx } from '@/lib/i18n';
 
 interface SystemInfo {
   os: string;
@@ -36,13 +37,15 @@ export function AdminWarning() {
       <p className="flex-1 text-[12.5px] leading-snug text-muted-foreground">
         {isWindows ? (
           <>
-            <span className="font-medium text-foreground">Limited mode.</span> Restart as
-            Administrator to kill processes.
+            {tx('{limited} Restart as Administrator to kill processes.', {
+              limited: <span className="font-medium text-foreground">{t('Limited mode.')}</span>,
+            })}
           </>
         ) : (
           <>
-            <span className="font-medium text-foreground">Not elevated.</span> You&apos;ll be asked
-            for your password when a process needs it.
+            {tx("{notElevated} You'll be asked for your password when a process needs it.", {
+              notElevated: <span className="font-medium text-foreground">{t('Not elevated.')}</span>,
+            })}
           </>
         )}
       </p>
@@ -52,7 +55,7 @@ export function AdminWarning() {
           onClick={handleRestartAsAdmin}
           className="group inline-flex h-7 shrink-0 items-center gap-1 rounded-md px-2.5 text-[12px] font-medium text-occupied transition-colors duration-150 ease-out hover:bg-occupied/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-occupied/40 active:scale-[0.97]"
         >
-          Restart as admin
+          {t('Restart as admin')}
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:-translate-y-px group-hover:translate-x-px" />
         </button>
       )}

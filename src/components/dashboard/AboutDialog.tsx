@@ -17,6 +17,7 @@ import { useIsStorePackage } from '@/hooks/useIsStorePackage';
 import { UpdateDialog } from './UpdateNotice';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
+import { t, tx } from '@/lib/i18n';
 
 // The licence year starts the range; the current year closes it, so it never goes stale.
 const firstYear = aboutConfig.license.year;
@@ -27,7 +28,7 @@ export function AboutDialog() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="About Porter" title="About">
+        <Button variant="ghost" size="icon" aria-label={t('About Porter')} title={t('About')}>
           <Info className="h-[15px] w-[15px]" />
         </Button>
       </DialogTrigger>
@@ -38,12 +39,14 @@ export function AboutDialog() {
             <div className="min-w-0">
               <DialogTitle className="text-[17px] leading-tight">{aboutConfig.app.name}</DialogTitle>
               <p className="mt-0.5 text-[12px] text-muted-foreground">
-                Version <span className="font-mono tabular">{aboutConfig.app.version}</span>
+                {tx('Version {version}', {
+                  version: <span className="font-mono tabular">{aboutConfig.app.version}</span>,
+                })}
               </p>
             </div>
           </div>
           <DialogDescription className="pt-4 text-[13px] leading-relaxed">
-            {aboutConfig.app.description}
+            {t('A sleek, fast, and secure desktop port monitoring application.')}
           </DialogDescription>
           {aboutConfig.showTechStack && (
             <p className="pt-2 text-[12px] text-muted-foreground">{aboutConfig.techStack}</p>
@@ -61,7 +64,7 @@ export function AboutDialog() {
           >
             <span className="inline-flex items-center gap-2">
               <GithubIcon className="h-4 w-4 text-muted-foreground" />
-              {aboutConfig.repository.label}
+              {t('View on GitHub')}
             </span>
             <ArrowUpRight className="h-3.5 w-3.5 text-subtle transition-transform duration-200 ease-out group-hover:-translate-y-px group-hover:translate-x-px group-hover:text-foreground" />
           </a>
@@ -72,8 +75,9 @@ export function AboutDialog() {
             className="group flex items-center justify-between border-t border-border px-6 py-3 text-[13px] text-foreground transition-colors duration-150 hover:bg-accent"
           >
             <span className="text-muted-foreground">
-              An open-source project of{' '}
-              <span className="font-medium text-foreground">{aboutConfig.organization.name}</span>
+              {tx('An open-source project of {org}', {
+                org: <span className="font-medium text-foreground">{aboutConfig.organization.name}</span>,
+              })}
             </span>
             <ArrowUpRight className="h-3.5 w-3.5 text-subtle transition-transform duration-200 ease-out group-hover:-translate-y-px group-hover:translate-x-px group-hover:text-foreground" />
           </a>
@@ -95,7 +99,7 @@ function UpdateRow() {
   if (isStorePackage) {
     return (
       <div className="border-t border-border px-6 py-3">
-        <p className="text-[13px] text-muted-foreground">Updates arrive through the Microsoft Store.</p>
+        <p className="text-[13px] text-muted-foreground">{t('Updates arrive through the Microsoft Store.')}</p>
       </div>
     );
   }
@@ -118,35 +122,37 @@ function GitHubUpdateRow() {
     if (result.isError || !result.data) {
       toast({
         variant: 'destructive',
-        title: 'Could not check for updates',
-        description: 'GitHub could not be reached. Check your connection and try again.',
+        title: t('Could not check for updates'),
+        description: t('GitHub could not be reached. Check your connection and try again.'),
       });
     } else if (result.data.available) {
       setNotesOpen(true);
     } else {
       toast({
-        title: "You're up to date",
-        description: `Porter ${result.data.current} is the latest version.`,
+        title: t("You're up to date"),
+        description: t('Porter {version} is the latest version.', { version: result.data.current }),
       });
     }
   };
 
   let status: React.ReactNode;
   if (isFetching) {
-    status = 'Checking for updates…';
+    status = t('Checking for updates…');
   } else if (isError) {
-    status = 'Could not reach GitHub';
+    status = t('Could not reach GitHub');
   } else if (data?.available) {
     status = (
       <span className="text-free">
-        Version <span className="font-mono tabular">{data.latest}</span> is available
+        {tx('Version {version} is available', {
+          version: <span className="font-mono tabular">{data.latest}</span>,
+        })}
       </span>
     );
   } else if (data) {
     status = (
       <span className="inline-flex items-center gap-1.5">
         <Check className="h-3.5 w-3.5 text-free" />
-        You&apos;re up to date
+        {t("You're up to date")}
       </span>
     );
   }
@@ -162,7 +168,7 @@ function GitHubUpdateRow() {
             className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md bg-primary px-2.5 text-[12px] font-medium text-primary-foreground transition-[background-color,scale] duration-150 ease-out hover:bg-primary/85 active:scale-[0.97]"
           >
             <ArrowDown className="h-3.5 w-3.5" />
-            View update
+            {t('View update')}
           </button>
           <UpdateDialog info={data} open={notesOpen} onOpenChange={setNotesOpen} />
         </>
@@ -177,7 +183,7 @@ function GitHubUpdateRow() {
             className={cn('h-3.5 w-3.5', isFetching && 'animate-spin')}
             style={{ animationDuration: '800ms' }}
           />
-          Check now
+          {t('Check now')}
         </button>
       )}
     </div>

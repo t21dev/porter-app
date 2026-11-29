@@ -1,6 +1,7 @@
 import { ArrowRight, ShieldAlert } from 'lucide-react';
 import type { Port } from '@/types/api';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n';
 
 /** Medium and high ports reachable beyond this machine, riskiest first. */
 export function flaggedPorts(ports: Port[]): Port[] {
@@ -19,9 +20,17 @@ export function ExposureBanner({ ports, onReview }: { ports: Port[]; onReview: (
   const high = flagged.filter((p) => p.advice!.risk === 'high').length;
   const medium = flagged.length - high;
   const worst = flagged[0];
-  const name = worst.advice!.service ?? `Port ${worst.port}`;
+  const name = worst.advice!.service ? t(worst.advice!.service) : t('Port {port}', { port: worst.port });
   const isHigh = high > 0;
-  const counts = [high > 0 && `${high} high`, medium > 0 && `${medium} medium`].filter(Boolean).join(', ');
+  // Whole sentences for each mix of counts, so no language has to join pieces.
+  const summary =
+    flagged.length === 1
+      ? t('It needs a look.')
+      : high > 0 && medium > 0
+        ? t('{count} ports need a look: {high} high, {medium} medium.', { count: flagged.length, high, medium })
+        : high > 0
+          ? t('{count} ports need a look: {high} high.', { count: flagged.length, high })
+          : t('{count} ports need a look: {medium} medium.', { count: flagged.length, medium });
 
   return (
     <div
@@ -32,11 +41,10 @@ export function ExposureBanner({ ports, onReview }: { ports: Port[]; onReview: (
       )}
     >
       <ShieldAlert className={cn('h-4 w-4 shrink-0', isHigh ? 'text-destructive' : 'text-occupied')} strokeWidth={1.75} />
-      <p className="min-w-0 flex-1 truncate">
-        <span className="font-medium text-foreground">{name} is open to the network.</span>{' '}
-        <span className="text-muted-foreground">
-          {flagged.length === 1 ? 'It needs a look.' : `${flagged.length} ports need a look: ${counts}.`}
-        </span>
+      {/* Two lines at most, so longer languages keep the counts instead of cutting them off. */}
+      <p className="min-w-0 flex-1 line-clamp-2">
+        <span className="font-medium text-foreground">{t('{name} is open to the network.', { name })}</span>{' '}
+        <span className="text-muted-foreground">{summary}</span>
       </p>
       <button
         type="button"
@@ -48,7 +56,7 @@ export function ExposureBanner({ ports, onReview }: { ports: Port[]; onReview: (
             : 'text-occupied hover:bg-occupied/10 focus-visible:ring-occupied/40'
         )}
       >
-        Review
+        {t('Review')}
         <ArrowRight className="h-3.5 w-3.5" />
       </button>
     </div>
