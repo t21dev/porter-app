@@ -2,7 +2,7 @@ import { Port } from '@/types/api';
 import { X, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { formatBytes, formatUptime } from '@/lib/utils';
+import { formatBytes, formatUptime } from '@/lib/format';
 
 interface PortDetailModalProps {
   port: Port | null;

@@ -30,6 +30,8 @@ A sleek, fast, and secure desktop port monitoring application built with Tauri, 
 - **Custom Title Bar** - Frameless window with integrated controls (native traffic lights on macOS)
 - **Admin Privilege Detection** - Automatically detects and warns when running without admin rights
 - **Why is this port open?** - Click any port to see what it's likely for, how far it reaches (this machine, your network, all interfaces) and what to do about it. The Exposed view lists only what other machines can reach, riskiest first
+- **12 languages** - English, Arabic, Bangla, Chinese (Simplified and Traditional), French, German, Hindi, Japanese, Portuguese (Brazil), Spanish and Urdu, advice included. **System** follows your computer's language; change it in Settings › Appearance › Language (see [Translating](#-translating))
+- **Advice on or off** - Turn Port advice off in Settings › Port list for a plain list of ports: no warning banner, Exposed view or risk on rows
 - **Docker and Podman** - Published ports show the container's name and image instead of `com.docker.backend`
 - **Terminal version** - `porter` runs over SSH on a server: a live view, Docker and Podman containers by name, and an audit that explains why each port is open and whether it should be (see [In the terminal](#in-the-terminal-porter))
 - **Cross-Platform** - Works on Windows, macOS, and Linux
@@ -390,6 +392,18 @@ Contributions are welcome! Please follow these steps:
 3. Commit your changes (`git commit -m 'Add amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
+
+## 🌍 Translating
+
+Each language is one JSON file in `src/locales/`, with the English as the key, and a new file shows up in the language picker with no code to change. The current translations are drafts and need a native speaker's review. To fix or finish one:
+
+```bash
+npm run check:i18n            # how complete each language is
+npm run check:i18n -- --fill de   # add de's missing texts, blank
+npm run check:i18n -- --new ko 한국어   # start a new language
+```
+
+The full guide, including right-to-left languages and how to make new UI text translatable, is in [docs/translating.md](docs/translating.md).
 
 ## 🔒 Privacy
 

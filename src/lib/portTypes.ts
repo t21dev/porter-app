@@ -1,7 +1,9 @@
 import { LucideIcon, Globe, Database, Server, Code, Package, FileCode } from 'lucide-react';
+import { m } from '@/lib/i18n';
 
 export interface PortTypeInfo {
   icon: LucideIcon;
+  /** English; show it with `t(label)`. Product names stay as they are. */
   label: string;
   color: string;
 }
@@ -10,8 +12,8 @@ const PORT_TYPES: Record<number, PortTypeInfo> = {
   // Web servers
   80: { icon: Globe, label: 'HTTP', color: 'text-blue-500' },
   443: { icon: Globe, label: 'HTTPS', color: 'text-blue-500' },
-  8080: { icon: Globe, label: 'HTTP Alt', color: 'text-blue-500' },
-  8000: { icon: Globe, label: 'HTTP Dev', color: 'text-blue-500' },
+  8080: { icon: Globe, label: m('HTTP Alt'), color: 'text-blue-500' },
+  8000: { icon: Globe, label: m('HTTP Dev'), color: 'text-blue-500' },
   3000: { icon: Globe, label: 'React/Node', color: 'text-cyan-500' },
   3001: { icon: Globe, label: 'Next.js', color: 'text-cyan-500' },
   4200: { icon: Globe, label: 'Angular', color: 'text-red-500' },
@@ -27,11 +29,11 @@ const PORT_TYPES: Record<number, PortTypeInfo> = {
 
   // Application servers
   9000: { icon: Server, label: 'PHP-FPM', color: 'text-indigo-500' },
-  8081: { icon: Server, label: 'App Server', color: 'text-purple-500' },
+  8081: { icon: Server, label: m('App Server'), color: 'text-purple-500' },
 
   // Development tools
-  9229: { icon: Code, label: 'Node Debug', color: 'text-yellow-500' },
-  5858: { icon: Code, label: 'Java Debug', color: 'text-orange-600' },
+  9229: { icon: Code, label: m('Node Debug'), color: 'text-yellow-500' },
+  5858: { icon: Code, label: m('Java Debug'), color: 'text-orange-600' },
 
   // Package managers
   4873: { icon: Package, label: 'Verdaccio', color: 'text-teal-500' },
@@ -40,7 +42,7 @@ const PORT_TYPES: Record<number, PortTypeInfo> = {
 export function getPortTypeInfo(port: number): PortTypeInfo {
   return PORT_TYPES[port] || {
     icon: FileCode,
-    label: 'Unknown',
+    label: m('Unknown'),
     color: 'text-gray-500'
   };
 }

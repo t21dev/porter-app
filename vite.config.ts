@@ -16,6 +16,13 @@ export default defineConfig(async () => ({
     },
   },
 
+  // The bundle carries every language (src/locales/, about 300 KB gzipped
+  // together) so switching is instant and launch never shows the wrong
+  // language. It loads from disk inside the app, so its size costs little.
+  build: {
+    chunkSizeWarningLimit: 1200,
+  },
+
   // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
   //
   // 1. prevent Vite from obscuring rust errors

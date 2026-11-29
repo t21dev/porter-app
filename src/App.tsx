@@ -25,6 +25,7 @@ import { installScaleShortcuts } from './store/uiScaleStore';
 import { MAX_PINNED_PORTS, usePinStore } from './store/pinStore';
 import { useScanStore } from './store/scanStore';
 import { ToastAction } from './components/ui/toast';
+import { t, m } from './lib/i18n';
 
 const queryClient = new QueryClient();
 
@@ -51,6 +52,7 @@ function AppContent() {
   const pins = usePinStore((s) => s.pins);
   const pinnedOnly = useScanStore((s) => s.pinnedOnly);
   const showUdp = useScanStore((s) => s.showUdp);
+  const showAdvice = useScanStore((s) => s.showAdvice);
   const view = useAdviceStore((s) => s.view);
   const setView = useAdviceStore((s) => s.setView);
   // The Exposed view and the banner always count UDP; the lists only when asked.
@@ -69,20 +71,20 @@ function AppContent() {
       if (result === 'full') {
         toast({
           variant: 'destructive',
-          title: 'Maximum ports reached',
-          description: `You can pin up to ${MAX_PINNED_PORTS} ports. Unpin one first.`,
+          title: t('Maximum ports reached'),
+          description: t('You can pin up to {max} ports. Unpin one first.', { max: MAX_PINNED_PORTS }),
         });
       } else if (result === 'unpinned') {
         toast({
-          title: `Port ${port} unpinned`,
+          title: t('Port {port} unpinned', { port }),
           action: (
-            <ToastAction altText="Undo" onClick={() => usePinStore.getState().pin(port)}>
-              Undo
+            <ToastAction altText={t('Undo')} onClick={() => usePinStore.getState().pin(port)}>
+              {t('Undo')}
             </ToastAction>
           ),
         });
       } else {
-        toast({ title: `Port ${port} pinned`, description: 'It now stays at the top, running or not.' });
+        toast({ title: t('Port {port} pinned', { port }), description: t('It now stays at the top, running or not.') });
       }
     },
     [toast]
@@ -151,8 +153,8 @@ function AppContent() {
   useEffect(() => {
     setOtherPortsSettled(false);
     if (!showAllPorts) return;
-    const t = window.setTimeout(() => setOtherPortsSettled(true), 360);
-    return () => window.clearTimeout(t);
+    const timer = window.setTimeout(() => setOtherPortsSettled(true), 360);
+    return () => window.clearTimeout(timer);
   }, [showAllPorts]);
 
   // Check for admin privileges on startup
@@ -188,7 +190,8 @@ function AppContent() {
             (port.status !== 'free' && !!port.process?.name.toLowerCase().includes(q)) ||
             !!port.container?.name.toLowerCase().includes(q) ||
             !!port.container?.image.toLowerCase().includes(q) ||
-            !!port.advice?.service?.toLowerCase().includes(q)
+            !!port.advice?.service?.toLowerCase().includes(q) ||
+            (!!port.advice?.service && t(port.advice.service).toLowerCase().includes(q))
         );
       }
 
@@ -208,15 +211,15 @@ function AppContent() {
       await killProcess(pid);
       refreshPorts();
       toast({
-        title: "Process terminated",
-        description: "The process was successfully terminated.",
+        title: t('Process terminated'),
+        description: t('The process was successfully terminated.'),
       });
     } catch (error) {
       console.error('Failed to kill process:', error);
       const errorMessage = error instanceof Error ? error.message : String(error);
       toast({
         variant: "destructive",
-        title: "Failed to kill process",
+        title: t('Failed to kill process'),
         description: errorMessage,
       });
     }
@@ -246,11 +249,13 @@ function AppContent() {
 
           <StatsOverview free={stats.free} occupied={stats.occupied} system={stats.system} />
 
-          {view === 'ports' && <ExposureBanner ports={allPorts} onReview={() => setView('exposed')} />}
+          {showAdvice && view === 'ports' && <ExposureBanner ports={allPorts} onReview={() => setView('exposed')} />}
 
-          <ViewSwitcher view={view} onChange={setView} flagged={flagged.length} high={flagged.some((p) => p.advice?.risk === 'high')} />
+          {showAdvice && (
+            <ViewSwitcher view={view} onChange={setView} flagged={flagged.length} high={flagged.some((p) => p.advice?.risk === 'high')} />
+          )}
 
-          {view === 'ports' && (
+          {(view === 'ports' || !showAdvice) && (
             <div className="reveal flex items-center gap-2" style={{ '--i': 2 } as CSSProperties}>
               <SearchBar value={searchQuery} onChange={setSearchQuery} />
               <StatusFilter selectedStatuses={selectedStatuses} onStatusToggle={handleStatusToggle} />
@@ -264,14 +269,14 @@ function AppContent() {
             <div className="px-5 pb-8">
               {isLoading ? (
                 <PortScanLoader />
-              ) : view === 'exposed' ? (
+              ) : showAdvice && view === 'exposed' ? (
                 <ExposedView ports={allPorts} />
               ) : searchQuery ? (
                 <>
                   <SectionLabel
-                    title="Results"
+                    title={t('Results')}
                     count={searchResults.length}
-                    hint={`matching “${searchQuery}”`}
+                    hint={t('matching “{query}”', { query: searchQuery })}
                   />
                   {searchResults.length > 0 ? (
                     <ListSurface>
@@ -289,14 +294,14 @@ function AppContent() {
                     </ListSurface>
                   ) : (
                     <EmptyState
-                      title={`No ports match “${searchQuery}”`}
-                      body="Try a shorter number, or check the status filters."
+                      title={t('No ports match “{query}”', { query: searchQuery })}
+                      body={t('Try a shorter number, or check the status filters.')}
                     />
                   )}
                 </>
               ) : (
                 <>
-                  <SectionLabel title="Pinned" count={filteredPinnedPorts.length} />
+                  <SectionLabel title={t('Pinned')} count={filteredPinnedPorts.length} />
                   {filteredPinnedPorts.length > 0 ? (
                     <ListSurface>
                       {filteredPinnedPorts.map((port, i) => (
@@ -312,11 +317,11 @@ function AppContent() {
                     </ListSurface>
                   ) : (
                     <EmptyState
-                      title={pinnedPortNumbers.size === 0 ? 'No pinned ports' : 'Nothing to show'}
+                      title={pinnedPortNumbers.size === 0 ? t('No pinned ports') : t('Nothing to show')}
                       body={
                         pinnedPortNumbers.size === 0
-                          ? 'Pin the ports you use most from the settings menu above.'
-                          : 'Your pinned ports are hidden by the current status filters.'
+                          ? t('Pin the ports you use most from the settings menu above.')
+                          : t('Your pinned ports are hidden by the current status filters.')
                       }
                     />
                   )}
@@ -331,7 +336,7 @@ function AppContent() {
                         className="group flex w-full items-center gap-3 rounded-lg py-1.5 text-left focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring/50"
                       >
                         <span className="text-[12px] font-medium text-muted-foreground transition-colors duration-150 group-hover:text-foreground">
-                          {showAllPorts ? 'Hide other ports' : 'Other ports'}
+                          {showAllPorts ? t('Hide other ports') : t('Other ports')}
                         </span>
                         <span className="font-mono text-[11px] text-subtle tabular">
                           {filteredOtherPorts.length}
@@ -375,13 +380,13 @@ function AppContent() {
 /** Ports | Exposed, above the search row (DESIGN.md, View switcher). */
 function ViewSwitcher({ view, onChange, flagged, high }: { view: View; onChange: (v: View) => void; flagged: number; high: boolean }) {
   const options: { value: View; label: string }[] = [
-    { value: 'ports', label: 'Ports' },
-    { value: 'exposed', label: 'Exposed' },
+    { value: 'ports', label: m('Ports') },
+    { value: 'exposed', label: m('Exposed') },
   ];
   return (
     <div
       role="radiogroup"
-      aria-label="View"
+      aria-label={t('View')}
       className="reveal flex h-8 w-fit items-center gap-0.5 rounded-lg border border-border bg-card p-[3px]"
       style={{ '--i': 2 } as CSSProperties}
     >
@@ -401,11 +406,11 @@ function ViewSwitcher({ view, onChange, flagged, high }: { view: View; onChange:
               active ? 'bg-elevated text-foreground' : 'text-subtle hover:text-muted-foreground'
             )}
           >
-            {o.label}
+            {t(o.label)}
             {o.value === 'exposed' && flagged > 0 && (
               <span
                 className={cn('font-mono text-[11px] tabular', high ? 'text-destructive' : 'text-occupied')}
-                aria-label={`${flagged} need a look`}
+                aria-label={t('{count} need a look', { count: flagged })}
               >
                 {flagged}
               </span>

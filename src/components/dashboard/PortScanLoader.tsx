@@ -1,9 +1,10 @@
 import type { CSSProperties } from 'react';
+import { t } from '@/lib/i18n';
 
 /** Skeleton rows that mirror the port list while the first scan runs. */
 export function PortScanLoader() {
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-card" aria-busy="true" aria-label="Scanning ports">
+    <div className="overflow-hidden rounded-xl border border-border bg-card" aria-busy="true" aria-label={t('Scanning ports')}>
       {Array.from({ length: 7 }).map((_, i) => (
         <div
           key={i}

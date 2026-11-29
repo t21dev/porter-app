@@ -2,14 +2,18 @@ import { useEffect, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import type { Port, Process } from '@/types/api';
 import { getPortDetails } from '@/lib/tauri';
-import { formatBytes, formatUptime } from '@/lib/utils';
+import { formatBytes, formatUptime } from '@/lib/format';
+import { m, t, tm, tx } from '@/lib/i18n';
 
 const reachLong = {
-  local: 'This machine only',
-  private: 'Local network',
-  public: 'A public address',
-  all: 'All interfaces: any network this machine is on',
+  local: m('This machine only'),
+  private: m('Local network'),
+  public: m('A public address'),
+  all: m('All interfaces: any network this machine is on'),
 } as const;
+
+/** porter-core's NOTE_CONTAINER template. */
+const NOTE_CONTAINER = 'Published by container {name} ({image}).';
 
 /**
  * A row's advice, opened in place under it (DESIGN.md, Advice panel): why the
@@ -40,7 +44,7 @@ export function AdvicePanel({ port, open, id }: { port: Port; open: boolean; id:
   if (!advice) return null;
   const c = port.container;
   // Why open already names the container; keep only notes that add something.
-  const notes = advice.notes.filter((n) => !(c && n === `Published by container ${c.name} (${c.image}).`));
+  const notes = advice.text.notes.filter((n) => !(c && n.text === NOTE_CONTAINER));
   // A container published beyond this machine has a one-line fix.
   const fix = c && advice.exposure !== 'local' ? `127.0.0.1:${port.port}:${c.container_port}` : null;
 
@@ -61,33 +65,37 @@ export function AdvicePanel({ port, open, id }: { port: Port; open: boolean; id:
         {open && (
           <div className="space-y-2.5 border-t border-border bg-background py-3 pl-[76px] pr-4 text-[12.5px]">
             <dl className="grid grid-cols-[92px_1fr] gap-x-3 gap-y-1.5">
-              <dt className="text-subtle">Why open</dt>
+              <dt className="text-subtle">{t('Why open')}</dt>
               <dd className="min-w-0 text-foreground">
-                {advice.purpose}
+                {tm(advice.text.purpose)}
                 {c && (
                   <span className="text-muted-foreground">
                     {' '}
-                    In {c.runtime} container <span className="font-medium text-foreground">{c.name}</span> ({c.image}),
-                    port {c.container_port} inside.
+                    {tx('In {runtime} container {name} ({image}), port {port} inside.', {
+                      runtime: c.runtime,
+                      name: <span className="font-medium text-foreground">{c.name}</span>,
+                      image: c.image,
+                      port: c.container_port,
+                    })}
                   </span>
                 )}
               </dd>
-              <dt className="text-subtle">Reach</dt>
+              <dt className="text-subtle">{t('Reach')}</dt>
               <dd className="min-w-0">
-                {reachLong[advice.exposure]}{' '}
+                {t(reachLong[advice.exposure])}{' '}
                 <span className="font-mono text-[11.5px] text-subtle">{port.ip_address}</span>
               </dd>
-              <dt className="text-subtle">What to do</dt>
-              <dd className="min-w-0 border-l-2 border-border pl-2.5 text-foreground">{advice.recommendation}</dd>
+              <dt className="text-subtle">{t('What to do')}</dt>
+              <dd className="min-w-0 border-l-2 border-border pl-2.5 text-foreground">{tm(advice.text.recommendation)}</dd>
               {details?.path && (
                 <>
-                  <dt className="text-subtle">Program</dt>
+                  <dt className="text-subtle">{t('Program')}</dt>
                   <dd className="min-w-0 break-all font-mono text-[11.5px] text-muted-foreground">{details.path}</dd>
                 </>
               )}
               {details?.started_at && (
                 <>
-                  <dt className="text-subtle">Running for</dt>
+                  <dt className="text-subtle">{t('Running for')}</dt>
                   <dd className="min-w-0 text-muted-foreground">
                     {formatUptime(details.started_at)}
                     {details.memory_usage !== undefined && `, ${formatBytes(details.memory_usage)}`}
@@ -98,13 +106,13 @@ export function AdvicePanel({ port, open, id }: { port: Port; open: boolean; id:
             {notes.length > 0 && (
               <ul className="space-y-1 text-[12px] text-muted-foreground">
                 {notes.map((n) => (
-                  <li key={n}>{n}</li>
+                  <li key={n.text}>{tm(n)}</li>
                 ))}
               </ul>
             )}
             {fix && (
               <div className="flex flex-wrap items-center justify-end gap-2">
-                <span className="text-[12px] text-subtle">Publish it as</span>
+                <span className="text-[12px] text-subtle">{t('Publish it as')}</span>
                 <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11.5px] text-foreground">{fix}</code>
                 <button
                   type="button"
@@ -112,7 +120,7 @@ export function AdvicePanel({ port, open, id }: { port: Port; open: boolean; id:
                   className="flex h-7 items-center gap-1.5 rounded-md border border-border bg-card px-2.5 text-[12px] text-foreground transition-[background-color,scale] duration-150 ease-out hover:bg-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.97]"
                 >
                   {copied ? <Check className="h-3.5 w-3.5 text-free" /> : <Copy className="h-3.5 w-3.5" />}
-                  {copied ? 'Copied' : 'Copy'}
+                  {copied ? t('Copied') : t('Copy')}
                 </button>
               </div>
             )}

@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+import { t, m } from '@/lib/i18n';
 
 interface StatusFilterProps {
   selectedStatuses: Set<string>;
@@ -6,9 +7,9 @@ interface StatusFilterProps {
 }
 
 const statuses = [
-  { value: 'free', label: 'Free', dot: 'bg-free', ring: 'border-free' },
-  { value: 'occupied', label: 'Occupied', dot: 'bg-occupied', ring: 'border-occupied' },
-  { value: 'system', label: 'System', dot: 'bg-system', ring: 'border-system' },
+  { value: 'free', label: m('Free'), dot: 'bg-free', ring: 'border-free' },
+  { value: 'occupied', label: m('Occupied'), dot: 'bg-occupied', ring: 'border-occupied' },
+  { value: 'system', label: m('System'), dot: 'bg-system', ring: 'border-system' },
 ];
 
 /** Segmented multi-toggle for status visibility. */
@@ -16,7 +17,7 @@ export function StatusFilter({ selectedStatuses, onStatusToggle }: StatusFilterP
   return (
     <div
       role="group"
-      aria-label="Filter by status"
+      aria-label={t('Filter by status')}
       className="flex h-9 shrink-0 items-center gap-0.5 rounded-lg border border-border bg-card p-[3px]"
     >
       {statuses.map((status) => {
@@ -41,7 +42,7 @@ export function StatusFilter({ selectedStatuses, onStatusToggle }: StatusFilterP
                 active ? cn(status.dot, 'scale-100') : 'scale-90 bg-transparent'
               )}
             />
-            {status.label}
+            {t(status.label)}
           </button>
         );
       })}

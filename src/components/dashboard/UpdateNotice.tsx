@@ -13,6 +13,7 @@ import {
 import { useUpdateCheck } from '@/hooks/useUpdateCheck';
 import { parseReleaseNotes, type NoteBlock } from '@/lib/releaseNotes';
 import { dismissVersion, getDismissedVersion, openReleasePage, type UpdateInfo } from '@/lib/updates';
+import { t, tx } from '@/lib/i18n';
 
 /** Title-bar pill shown when a newer release exists on GitHub. */
 export function UpdateNotice() {
@@ -28,10 +29,10 @@ export function UpdateNotice() {
         type="button"
         onClick={() => setOpen(true)}
         className="mr-1 inline-flex h-7 items-center gap-1.5 rounded-full border border-free/25 bg-free/10 pl-2 pr-2.5 text-[11.5px] font-medium text-free transition-[background-color,scale] duration-150 ease-out hover:bg-free/15 active:scale-[0.97] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-free/40 animate-in fade-in slide-in-from-right-2 duration-500"
-        title={`Porter ${data.latest} is available`}
+        title={t('Porter {version} is available', { version: data.latest })}
       >
         <ArrowDown className="h-3 w-3" strokeWidth={2.25} />
-        Update
+        {t('Update')}
       </button>
 
       <UpdateDialog
@@ -62,10 +63,11 @@ export function UpdateDialog({ info, open, onOpenChange, onLater }: UpdateDialog
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Porter {info.latest} is available</DialogTitle>
+          <DialogTitle>{t('Porter {version} is available', { version: info.latest })}</DialogTitle>
           <DialogDescription>
-            You have <span className="font-mono text-foreground tabular">{info.current}</span>.
-            Download the new installer to update; your pinned ports and settings are kept.
+            {tx('You have {version}. Download the new installer to update; your pinned ports and settings are kept.', {
+              version: <span className="font-mono text-foreground tabular">{info.current}</span>,
+            })}
           </DialogDescription>
         </DialogHeader>
 
@@ -81,11 +83,11 @@ export function UpdateDialog({ info, open, onOpenChange, onLater }: UpdateDialog
 
         <DialogFooter>
           <Button variant="outline" size="sm" onClick={onLater ?? (() => onOpenChange(false))}>
-            Later
+            {t('Later')}
           </Button>
           <Button size="sm" onClick={() => openReleasePage(info.url)}>
             <ArrowDown className="h-3.5 w-3.5" />
-            Download
+            {t('Download')}
           </Button>
         </DialogFooter>
       </DialogContent>

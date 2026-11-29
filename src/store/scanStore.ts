@@ -3,12 +3,14 @@ import { create } from 'zustand';
 const KEY = 'porter-show-connections';
 const PINNED_ONLY_KEY = 'porter-pinned-only';
 const UDP_KEY = 'porter-show-udp';
+const ADVICE_KEY = 'porter-show-advice';
 
-function read(key: string = KEY): boolean {
+function read(key: string = KEY, fallback = false): boolean {
   try {
-    return localStorage.getItem(key) === 'true';
+    const value = localStorage.getItem(key);
+    return value === null ? fallback : value === 'true';
   } catch {
-    return false;
+    return fallback;
   }
 }
 
@@ -41,6 +43,13 @@ interface ScanState {
    */
   showUdp: boolean;
   setShowUdp: (value: boolean) => void;
+  /**
+   * Porter's advice: the warning banner, the Exposed view, risk chips and
+   * reach on rows, and the explanation under a row. On by default; off makes
+   * Porter a plain port list. Service names stay either way.
+   */
+  showAdvice: boolean;
+  setShowAdvice: (value: boolean) => void;
 }
 
 export const useScanStore = create<ScanState>((set) => ({
@@ -58,5 +67,10 @@ export const useScanStore = create<ScanState>((set) => ({
   setShowUdp: (value) => {
     write(UDP_KEY, value);
     set({ showUdp: value });
+  },
+  showAdvice: read(ADVICE_KEY, true),
+  setShowAdvice: (value) => {
+    write(ADVICE_KEY, value);
+    set({ showAdvice: value });
   },
 }));

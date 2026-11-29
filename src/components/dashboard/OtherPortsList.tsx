@@ -4,6 +4,7 @@ import { Port } from '@/types/api';
 import { getPortTypeInfo } from '@/lib/portTypes';
 import { cn, portKey } from '@/lib/utils';
 import { PortListItem } from './PortListItem';
+import { m, t, tn } from '@/lib/i18n';
 
 type SortKey = 'port' | 'service' | 'process' | 'status';
 type SortDir = 'asc' | 'desc';
@@ -31,7 +32,12 @@ const STATUS_RANK: Record<Port['status'], number> = { occupied: 0, system: 1, fr
 
 // A container names a port better than the process forwarding to it.
 const processName = (p: Port) => p.container?.name || (p.status !== 'free' && p.process?.name) || '';
-const serviceName = (p: Port) => p.advice?.service ?? getPortTypeInfo(p.port).label;
+const serviceName = (p: Port) => t(p.advice?.service ?? getPortTypeInfo(p.port).label);
+
+// Group names for ports without an app; kept in English as keys, shown with t().
+const SYSTEM_GROUP = m('System');
+const NO_PROCESS = m('No process');
+const groupLabel = (name: string) => (name === SYSTEM_GROUP || name === NO_PROCESS ? t(name) : name);
 
 function comparePorts(a: Port, b: Port, key: SortKey): number {
   switch (key) {
@@ -163,7 +169,7 @@ export function OtherPortsList({ ports, onKill, onTogglePin }: OtherPortsListPro
     if (prefs.groupBy !== 'process') return null;
     const map = new Map<string, Port[]>();
     for (const p of rows) {
-      const name = processName(p) || (p.status === 'system' ? 'System' : 'No process');
+      const name = processName(p) || (p.status === 'system' ? SYSTEM_GROUP : NO_PROCESS);
       if (!map.has(name)) map.set(name, []);
       map.get(name)!.push(p);
     }
@@ -175,7 +181,7 @@ export function OtherPortsList({ ports, onKill, onTogglePin }: OtherPortsListPro
     // Otherwise biggest apps first, then alphabetical; unowned ports last.
     return entries.sort(
       (a, b) =>
-        Number(a[0] === 'No process') - Number(b[0] === 'No process') ||
+        Number(a[0] === NO_PROCESS) - Number(b[0] === NO_PROCESS) ||
         b[1].length - a[1].length ||
         a[0].localeCompare(b[0]),
     );
@@ -203,13 +209,13 @@ export function OtherPortsList({ ports, onKill, onTogglePin }: OtherPortsListPro
         <div className="mb-2 flex items-center justify-between gap-3">
           <div
             role="radiogroup"
-            aria-label="Group other ports"
+            aria-label={t('Group other ports')}
             className="flex h-7 items-center gap-0.5 rounded-md border border-border bg-card p-[2px]"
           >
             {(
               [
-                { value: 'none', label: 'All ports' },
-                { value: 'process', label: 'By app' },
+                { value: 'none', label: t('All ports') },
+                { value: 'process', label: t('By app') },
               ] as const
             ).map((option) => {
               const active = prefs.groupBy === option.value;
@@ -242,10 +248,10 @@ export function OtherPortsList({ ports, onKill, onTogglePin }: OtherPortsListPro
             aria-live="polite"
           >
             <Pause className="h-3 w-3 fill-current text-subtle" />
-            <span className="text-muted-foreground">Paused while you browse</span>
+            <span className="text-muted-foreground">{t('Paused while you browse')}</span>
             {pendingChanges > 0 && (
               <span className="font-mono text-subtle tabular">
-                · {pendingChanges} change{pendingChanges === 1 ? '' : 's'}
+                · {tn(pendingChanges, '{count} change', '{count} changes')}
               </span>
             )}
           </div>
@@ -254,28 +260,32 @@ export function OtherPortsList({ ports, onKill, onTogglePin }: OtherPortsListPro
         <div className="flex h-9 items-center gap-3 rounded-t-xl border border-border bg-card px-3.5">
           <span className="w-2 shrink-0" />
           <SortHeader
-            label="Port"
+            label={t('Port')}
+            title={t('Sort by port')}
             k="port"
             prefs={prefs}
             onSort={toggleSort}
             className="w-[52px]"
           />
           <SortHeader
-            label="Service"
+            label={t('Service')}
+            title={t('Sort by service')}
             k="service"
             prefs={prefs}
             onSort={toggleSort}
             className="w-[118px]"
           />
           <SortHeader
-            label="Process"
+            label={t('Process')}
+            title={t('Sort by process')}
             k="process"
             prefs={prefs}
             onSort={toggleSort}
             className="flex-1"
           />
           <SortHeader
-            label="Status"
+            label={t('Status')}
+            title={t('Sort by status')}
             k="status"
             prefs={prefs}
             onSort={toggleSort}
@@ -306,9 +316,9 @@ export function OtherPortsList({ ports, onKill, onTogglePin }: OtherPortsListPro
                       !isCollapsed && 'rotate-90',
                     )}
                   />
-                  <span className="truncate text-[12.5px] font-medium text-foreground">{name}</span>
+                  <span className="truncate text-[12.5px] font-medium text-foreground">{groupLabel(name)}</span>
                   <span className="shrink-0 font-mono text-[11px] text-subtle tabular">
-                    {items.length} port{items.length === 1 ? '' : 's'}
+                    {tn(items.length, '{count} port', '{count} ports')}
                   </span>
                 </button>
                 {!isCollapsed && (
@@ -343,12 +353,15 @@ function Rows({ children }: { children: ReactNode }) {
 
 function SortHeader({
   label,
+  title,
   k,
   prefs,
   onSort,
   className,
 }: {
   label: string;
+  /** A whole sentence ("Sort by port"), not built from the label. */
+  title: string;
   k: SortKey;
   prefs: ViewPrefs;
   onSort: (k: SortKey) => void;
@@ -361,7 +374,7 @@ function SortHeader({
       type="button"
       onClick={() => onSort(k)}
       aria-sort={active ? (prefs.sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
-      title={`Sort by ${label.toLowerCase()}`}
+      title={title}
       className={cn(
         'group flex shrink-0 items-center gap-1 text-[11px] font-medium transition-colors duration-150',
         'focus-visible:outline-hidden focus-visible:text-foreground',
