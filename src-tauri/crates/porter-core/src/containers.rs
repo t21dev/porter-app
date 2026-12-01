@@ -67,8 +67,15 @@ pub fn published_ports_nowait() -> Vec<PublishedPort> {
     }
     if !REFRESHING.swap(true, Ordering::AcqRel) {
         std::thread::spawn(|| {
+            // Cleared on drop, so even a panic can't block later refreshes.
+            struct Done;
+            impl Drop for Done {
+                fn drop(&mut self) {
+                    REFRESHING.store(false, Ordering::Release);
+                }
+            }
+            let _done = Done;
             refresh();
-            REFRESHING.store(false, Ordering::Release);
         });
     }
     cached(false).unwrap_or_default()
