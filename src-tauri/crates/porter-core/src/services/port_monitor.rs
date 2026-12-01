@@ -21,6 +21,9 @@ pub struct ScanOptions {
     pub udp: bool,
     /// Ask Docker and Podman which container publishes each port.
     pub containers: bool,
+    /// Use the runtimes' last answer and refresh it in the background instead
+    /// of waiting for them (see `containers::published_ports_nowait`).
+    pub containers_nowait: bool,
 }
 
 impl PortMonitor {
@@ -40,10 +43,10 @@ impl PortMonitor {
     /// container alone.
     pub fn get_ports(&mut self, opts: ScanOptions) -> Result<Vec<Port>> {
         let ports = self.scan_sockets(opts.connections, opts.udp)?;
-        Ok(if opts.containers {
-            merge_containers(ports, crate::containers::published_ports())
-        } else {
-            ports
+        Ok(match (opts.containers, opts.containers_nowait) {
+            (false, _) => ports,
+            (true, false) => merge_containers(ports, crate::containers::published_ports()),
+            (true, true) => merge_containers(ports, crate::containers::published_ports_nowait()),
         })
     }
 

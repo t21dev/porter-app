@@ -48,6 +48,8 @@ pub async fn get_active_ports(include_connections: Option<bool>) -> Result<Vec<P
         connections: include_connections.unwrap_or(false),
         udp: true,
         containers: true,
+        // The list never waits on `docker ps`; containers fill in by the next poll.
+        containers_nowait: true,
     };
     blocking(move || {
         let ports = PortMonitor::new().get_ports(opts)?;

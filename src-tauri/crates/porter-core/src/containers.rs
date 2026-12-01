@@ -48,15 +48,42 @@ const CACHE_FOR: Duration = Duration::from_secs(10);
 /// runtime that isn't installed, isn't running or refuses this user (no
 /// access to the Docker socket) adds nothing.
 pub fn published_ports() -> Vec<PublishedPort> {
-    use std::sync::Mutex;
-    static CACHE: Mutex<Option<(Instant, Vec<PublishedPort>)>> = Mutex::new(None);
-    if let Ok(cache) = CACHE.lock() {
-        if let Some((at, ports)) = cache.as_ref() {
-            if at.elapsed() < CACHE_FOR {
-                return ports.clone();
-            }
-        }
+    if let Some(ports) = cached(true) {
+        return ports;
     }
+    refresh()
+}
+
+/// The last answer from the runtimes, without waiting for them: empty until
+/// the first one arrives. A missing or stale answer is refreshed on another
+/// thread, so the next call has it. The desktop app scans this way, because
+/// `docker ps` can take seconds (up to `TIMEOUT` per runtime) and the port
+/// list should not wait for it, least of all at launch.
+pub fn published_ports_nowait() -> Vec<PublishedPort> {
+    use std::sync::atomic::{AtomicBool, Ordering};
+    static REFRESHING: AtomicBool = AtomicBool::new(false);
+    if let Some(ports) = cached(true) {
+        return ports;
+    }
+    if !REFRESHING.swap(true, Ordering::AcqRel) {
+        std::thread::spawn(|| {
+            refresh();
+            REFRESHING.store(false, Ordering::Release);
+        });
+    }
+    cached(false).unwrap_or_default()
+}
+
+static CACHE: std::sync::Mutex<Option<(Instant, Vec<PublishedPort>)>> = std::sync::Mutex::new(None);
+
+/// The cached answer; with `fresh_only`, only one younger than `CACHE_FOR`.
+fn cached(fresh_only: bool) -> Option<Vec<PublishedPort>> {
+    let cache = CACHE.lock().ok()?;
+    let (at, ports) = cache.as_ref()?;
+    (!fresh_only || at.elapsed() < CACHE_FOR).then(|| ports.clone())
+}
+
+fn refresh() -> Vec<PublishedPort> {
     let fresh = query_runtimes();
     if let Ok(mut cache) = CACHE.lock() {
         *cache = Some((Instant::now(), fresh.clone()));
@@ -65,9 +92,14 @@ pub fn published_ports() -> Vec<PublishedPort> {
 }
 
 fn query_runtimes() -> Vec<PublishedPort> {
+    // Both at once, so a slow or stopped runtime costs one `TIMEOUT`, not two.
+    let asks: Vec<_> = ["docker", "podman"]
+        .into_iter()
+        .map(|runtime| (runtime, std::thread::spawn(move || run_ps(runtime))))
+        .collect();
     let mut out = Vec::new();
-    for runtime in ["docker", "podman"] {
-        if let Some(text) = run_ps(runtime) {
+    for (runtime, ask) in asks {
+        if let Some(text) = ask.join().ok().flatten() {
             out.extend(parse_ps(runtime, &text));
         }
     }

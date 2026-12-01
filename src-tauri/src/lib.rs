@@ -18,6 +18,10 @@ pub fn run() {
         .plugin(tauri_plugin_shell::init())
         .manage(AppState::new())
         .setup(|app| {
+            // Ask Docker and Podman now, while the webview loads, so the
+            // first port list usually has its containers already.
+            porter_core::containers::published_ports_nowait();
+
             // The window is built here rather than from the config file, so
             // portable mode can point its webview profile at the data folder.
             // Every platform config must keep `"create": false` on it: a

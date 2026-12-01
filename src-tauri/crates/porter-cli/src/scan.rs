@@ -26,6 +26,8 @@ pub fn scan(opts: Options) -> Result<Vec<Row>> {
         connections: opts.connections,
         udp: opts.udp,
         containers: opts.containers,
+        // One-shot: wait for the full answer.
+        containers_nowait: false,
     })?;
     let mut rows: Vec<Row> = ports
         .into_iter()
