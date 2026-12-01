@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-01
+
+### Fixed
+- Ports show as soon as the window opens. Porter used to wait for Docker and
+  Podman to list their containers first, which kept the loader up for 2 to
+  3.5 seconds when Docker was slow or stopped. Container names now fill in
+  on the next refresh, a few seconds at most.
+- Docker and Podman are asked at the same time, so `porter` in the terminal
+  waits for one slow runtime at most, not both in turn.
+
 ## [0.9.0] - 2026-11-30
 
 ### Added
