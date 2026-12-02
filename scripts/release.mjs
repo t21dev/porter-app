@@ -1,10 +1,14 @@
 // Fetches the latest GitHub release at build time and writes src/release.json,
 // so download buttons link straight to the real files and the page shows real
-// sizes. If GitHub is unreachable, the last committed release.json is kept.
+// sizes. It also writes public/latest.json, which the app's update check asks
+// first (src-tauri/src/updater.rs in porter-app): the site has no request
+// limit, unlike GitHub's API. If GitHub is unreachable, the last committed
+// files are kept.
 import { readFile, writeFile } from "node:fs/promises";
 
 const REPO = "t21dev/porter-app";
 const OUT = new URL("../src/release.json", import.meta.url);
+const LATEST = new URL("../public/latest.json", import.meta.url);
 
 // Which asset is which download. First match wins.
 const PICK = [
@@ -38,6 +42,10 @@ async function main() {
     assets,
   };
   await writeFile(OUT, JSON.stringify(data, null, 2) + "\n");
+  // The release notes, without the checksums note the release workflow appends.
+  const notes = (rel.body ?? "").split("\n## SHA-256 checksums")[0].trim();
+  const latest = { version: data.version, published: data.date, url: rel.html_url, notes };
+  await writeFile(LATEST, JSON.stringify(latest, null, 2) + "\n");
   console.log(`release: v${data.version} (${Object.keys(assets).length} downloads)`);
 }
 
