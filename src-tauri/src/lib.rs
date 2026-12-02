@@ -1,4 +1,5 @@
 mod commands;
+mod updater;
 
 use commands::AppState;
 use std::path::PathBuf;
@@ -74,9 +75,19 @@ pub fn run() {
             commands::is_store_package,
             commands::get_cli_status,
             commands::set_cli_on_path,
+            updater::check_latest,
+            updater::update_method,
+            updater::download_update,
+            updater::restart_to_update,
         ])
-        .run(tauri::generate_context!())
-        .expect("error while running tauri application");
+        .build(tauri::generate_context!())
+        .expect("error while running tauri application")
+        .run(|_, event| {
+            // A downloaded update goes in once Porter has gone (updater.rs).
+            if let tauri::RunEvent::Exit = event {
+                updater::install_staged();
+            }
+        });
 }
 
 #[cfg(test)]

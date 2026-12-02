@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Info, ArrowUpRight, RefreshCw, Check, ArrowDown } from 'lucide-react';
+import { Info, ArrowUpRight, RefreshCw, Check, ArrowDown, Loader2, RotateCw } from 'lucide-react';
 import { GithubIcon } from '@/components/ui/github-icon';
 import { Button } from '@/components/ui/button';
 import {
@@ -12,7 +12,10 @@ import {
 } from '@/components/ui/dialog';
 import { aboutConfig } from '@/config/about';
 import { PorterMark } from '@/components/TitleBar';
-import { useUpdateCheck } from '@/hooks/useUpdateCheck';
+import { useUpdateCheck, useUpdateMethod } from '@/hooks/useUpdateCheck';
+import { Switch } from '@/components/ui/switch';
+import { restartToUpdate } from '@/lib/updates';
+import { useUpdateStore } from '@/store/updateStore';
 import { useIsStorePackage } from '@/hooks/useIsStorePackage';
 import { UpdateDialog } from './UpdateNotice';
 import { cn } from '@/lib/utils';
@@ -103,7 +106,34 @@ function UpdateRow() {
       </div>
     );
   }
-  return <GitHubUpdateRow />;
+  return (
+    <>
+      <GitHubUpdateRow />
+      <AutoInstallRow />
+    </>
+  );
+}
+
+/** "Install updates automatically", for copies that can install their own updates. */
+function AutoInstallRow() {
+  const { data: method } = useUpdateMethod();
+  const { autoInstall, setAutoInstall } = useUpdateStore();
+  if (!method) return null;
+  return (
+    <div className="flex items-start justify-between gap-4 border-t border-border px-6 py-3">
+      <div className="min-w-0">
+        <h3 id="auto-install-label" className="text-[13px] font-medium text-foreground">
+          {t('Install updates automatically')}
+        </h3>
+        <p className="mt-0.5 text-[12px] text-muted-foreground">
+          {method === 'portable'
+            ? t('New versions download in the background and replace these files when Porter restarts. The data folder stays.')
+            : t('New versions download in the background and install when Porter restarts.')}
+        </p>
+      </div>
+      <Switch on={autoInstall} labelledBy="auto-install-label" onToggle={() => setAutoInstall(!autoInstall)} />
+    </div>
+  );
 }
 
 function GitHubUpdateRow() {
@@ -112,6 +142,8 @@ function GitHubUpdateRow() {
   const [isChecking, setIsChecking] = useState(false);
   const { toast } = useToast();
   const isFetching = isBackgroundFetching || isChecking;
+  const { phase, version } = useUpdateStore();
+  const installing = data?.available && version === data.latest && (phase === 'downloading' || phase === 'ready');
 
   const handleCheck = async () => {
     setIsChecking(true);
@@ -136,7 +168,24 @@ function GitHubUpdateRow() {
   };
 
   let status: React.ReactNode;
-  if (isFetching) {
+  if (installing && phase === 'ready') {
+    status = (
+      <span className="text-free">
+        {tx('Version {version} is ready to install', {
+          version: <span className="font-mono tabular">{data.latest}</span>,
+        })}
+      </span>
+    );
+  } else if (installing) {
+    status = (
+      <span className="inline-flex items-center gap-1.5">
+        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+        {tx('Downloading {version}…', {
+          version: <span className="font-mono tabular">{data.latest}</span>,
+        })}
+      </span>
+    );
+  } else if (isFetching) {
     status = t('Checking for updates…');
   } else if (isError) {
     status = t('Could not reach GitHub');
@@ -160,7 +209,18 @@ function GitHubUpdateRow() {
   return (
     <div className="flex items-center justify-between gap-3 border-t border-border px-6 py-3">
       <span className="text-[13px] text-muted-foreground">{status}</span>
-      {data?.available && !isFetching ? (
+      {installing ? (
+        phase === 'ready' && (
+          <button
+            type="button"
+            onClick={() => void restartToUpdate()}
+            className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md bg-primary px-2.5 text-[12px] font-medium text-primary-foreground transition-[background-color,scale] duration-150 ease-out hover:bg-primary/85 active:scale-[0.97]"
+          >
+            <RotateCw className="h-3.5 w-3.5" />
+            {t('Restart now')}
+          </button>
+        )
+      ) : data?.available && !isFetching ? (
         <>
           <button
             type="button"

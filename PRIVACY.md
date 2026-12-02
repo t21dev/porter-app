@@ -17,16 +17,21 @@ Your settings stay on this computer, in the app's own storage
 
 - the ports to watch and the ones you pinned
 - the theme, size and list preferences
-- the version of an update you chose to skip
+- the version of an update you chose to skip, and whether updates install
+  automatically
 
 Uninstalling Porter and deleting that folder removes them.
 
 ## When it goes online
 
-Porter connects to one other system: **GitHub, to check for a new version.**
-It asks for the latest Porter release when it opens and every six hours after.
-GitHub sees your IP address; the request carries nothing about you or your
-ports. Links in the app, such as the release page, open in your own browser.
+Porter goes online for one thing: **updates.** When it opens and every six
+hours after, it asks for the latest Porter release from its website
+(porter.t21.dev) and from GitHub. When there is one and "Install updates
+automatically" is on (the default), it downloads the release's file from
+GitHub, checks it against the release's `SHA256SUMS.txt` and installs it when
+Porter restarts. Those servers see your IP address; the requests carry nothing
+about you or your ports. Links in the app, such as the release page, open in
+your own browser.
 
 Porter from the Microsoft Store skips this check, because the Store delivers
 its updates, so it doesn't go online at all.

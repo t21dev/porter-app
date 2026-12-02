@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Settings2, X, Plus, Search, Type, List, Pin, Terminal, ChevronDown, type LucideIcon } from 'lucide-react';
 import SimpleBar from 'simplebar-react';
 import { Button } from '@/components/ui/button';
+import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
@@ -589,42 +590,5 @@ function CliSetting({ open, flash }: { open: boolean; flash: string | null }) {
       </p>
       {status.note && <p className="mt-1 text-[11.5px] text-subtle">{status.note}</p>}
     </SwitchRow>
-  );
-}
-
-/** An on/off switch for a setting whose heading has the id `labelledBy`. */
-function Switch({
-  on,
-  labelledBy,
-  onToggle,
-  disabled = false,
-}: {
-  on: boolean;
-  labelledBy: string;
-  onToggle: () => void;
-  disabled?: boolean;
-}) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={on}
-      aria-labelledby={labelledBy}
-      onClick={onToggle}
-      disabled={disabled}
-      className={cn(
-        'relative mt-0.5 h-5 w-9 shrink-0 rounded-full border transition-colors duration-200 ease-out',
-        'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring/50',
-        'disabled:cursor-not-allowed disabled:opacity-50',
-        on ? 'border-foreground/60 bg-foreground/80' : 'border-border bg-elevated'
-      )}
-    >
-      <span
-        className={cn(
-          'absolute left-0.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full transition-transform duration-200 ease-out',
-          on ? 'translate-x-4 bg-background' : 'translate-x-0 bg-muted-foreground'
-        )}
-      />
-    </button>
   );
 }

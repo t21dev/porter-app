@@ -1,8 +1,9 @@
+import { invoke } from '@tauri-apps/api/core';
 import { open } from '@tauri-apps/plugin-shell';
 import { aboutConfig } from '@/config/about';
 
-const LATEST_RELEASE_URL = 'https://api.github.com/repos/t21dev/porter-app/releases/latest';
 const DISMISSED_KEY = 'porter-dismissed-update';
+const AUTO_INSTALL_KEY = 'porter-install-updates';
 
 export interface UpdateInfo {
   available: boolean;
@@ -13,38 +14,48 @@ export interface UpdateInfo {
   publishedAt?: string;
 }
 
-/** Compares dotted versions ("v1.2.3", "1.2.3-beta"). Returns >0 when a is newer. */
-export function compareVersions(a: string, b: string): number {
-  const parse = (v: string) =>
-    v.replace(/^v/i, '').split('-')[0].split('.').map((n) => parseInt(n, 10) || 0);
-  const pa = parse(a);
-  const pb = parse(b);
-  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-    const diff = (pa[i] ?? 0) - (pb[i] ?? 0);
-    if (diff !== 0) return diff;
-  }
-  return 0;
+/**
+ * How this copy of Porter installs an update itself: the setup program, the
+ * portable zip, the macOS app or the AppImage. `null` for the MSI, Scoop,
+ * Homebrew, .deb and .rpm, where Download opens the release page instead.
+ */
+export type UpdateMethod = 'setup' | 'portable' | 'mac' | 'appimage' | null;
+
+interface Check {
+  current: string;
+  available: boolean;
+  latest: { version: string; url: string; notes: string; published: string };
 }
 
+/**
+ * Asks Porter's website, GitHub's API and github.com's latest-release page at
+ * once (src-tauri/src/updater.rs); the newest answer wins, so GitHub's request
+ * limit never leaves the check without an answer.
+ */
 export async function checkForUpdate(): Promise<UpdateInfo> {
-  const res = await fetch(LATEST_RELEASE_URL, {
-    headers: { Accept: 'application/vnd.github+json' },
-  });
-  if (!res.ok) {
-    throw new Error(`GitHub responded with ${res.status}`);
-  }
-  const release = await res.json();
-  const latest = String(release.tag_name ?? '').replace(/^v/i, '');
-  const current = aboutConfig.app.version;
-
+  const check = await invoke<Check>('check_latest');
   return {
-    available: latest !== '' && compareVersions(latest, current) > 0,
-    current,
-    latest,
-    url: release.html_url ?? `${aboutConfig.repository.url}/releases/latest`,
-    notes: release.body ?? '',
-    publishedAt: release.published_at,
+    available: check.available,
+    current: check.current,
+    latest: check.latest.version,
+    url: check.latest.url || `${aboutConfig.repository.url}/releases/latest`,
+    notes: check.latest.notes,
+    publishedAt: check.latest.published || undefined,
   };
+}
+
+export function getUpdateMethod(): Promise<UpdateMethod> {
+  return invoke<UpdateMethod>('update_method').catch(() => null);
+}
+
+/** Downloads `version` and checks it against the release's SHA256SUMS.txt. It installs when Porter exits. */
+export function downloadUpdate(version: string): Promise<void> {
+  return invoke('download_update', { version });
+}
+
+/** Exits, installs the downloaded update and opens the new version. */
+export function restartToUpdate(): Promise<void> {
+  return invoke('restart_to_update');
 }
 
 export async function openReleasePage(url: string) {
@@ -68,5 +79,22 @@ export function dismissVersion(version: string) {
     localStorage.setItem(DISMISSED_KEY, version);
   } catch {
     // Storage unavailable; the pill simply reappears next launch.
+  }
+}
+
+/** "Install updates automatically": on unless turned off. */
+export function getAutoInstall(): boolean {
+  try {
+    return localStorage.getItem(AUTO_INSTALL_KEY) !== 'false';
+  } catch {
+    return true;
+  }
+}
+
+export function saveAutoInstall(on: boolean) {
+  try {
+    localStorage.setItem(AUTO_INSTALL_KEY, String(on));
+  } catch {
+    // Storage unavailable: kept for this session only.
   }
 }

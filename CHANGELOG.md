@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Updates install themselves. Porter downloads a new version in the
+  background, checks it against the release's checksums and installs it when
+  it restarts; a Restart to update button in the title bar does it right
+  away. This works for the setup program, the portable zip (its `data`
+  folder is kept), the macOS app and the AppImage. "Install updates
+  automatically" in About turns it off. The MSI, Scoop, Homebrew, .deb and
+  .rpm keep the Download button, and the Microsoft Store still updates its
+  own copy.
+
+### Changed
+- The update check also asks porter.t21.dev and github.com, not only
+  GitHub's API, so GitHub's request limit no longer stops it.
+
 ## [0.9.1] - 2026-12-01
 
 ### Fixed
