@@ -449,5 +449,18 @@
   "Lets the app find or stream to your other devices on the local network. Turn that feature off in the app if you don't use it.": "এর মাধ্যমে অ্যাপটি লোকাল নেটওয়ার্কে আপনার অন্য ডিভাইস খুঁজে পায় বা সেগুলোতে স্ট্রিম করে। ব্যবহার না করলে অ্যাপে ফিচারটি বন্ধ করুন।",
   "Part of the operating system. Its firewall normally blocks this from outside; leave it unless you know you don't need it.": "অপারেটিং সিস্টেমের অংশ। সাধারণত এর ফায়ারওয়াল বাইরে থেকে এটি আটকে রাখে; দরকার নেই বলে নিশ্চিত না হলে এটি যেমন আছে রেখে দিন।",
   "Check what this program is. If it's a dev server or an internal tool, bind it to 127.0.0.1.": "প্রোগ্রামটি কী, তা দেখুন। এটি ডেভ সার্ভার বা অভ্যন্তরীণ টুল হলে 127.0.0.1-এ বাইন্ড করুন।",
-  "If you don't know why it's listening, or no other device needs to reach it, stop the program or block the port in the firewall.": "এটি কেন লিসেন করছে না জানলে, বা অন্য কোনো ডিভাইসের এতে পৌঁছানোর দরকার না থাকলে, প্রোগ্রামটি বন্ধ করুন বা ফায়ারওয়ালে পোর্টটি ব্লক করুন।"
+  "If you don't know why it's listening, or no other device needs to reach it, stop the program or block the port in the firewall.": "এটি কেন লিসেন করছে না জানলে, বা অন্য কোনো ডিভাইসের এতে পৌঁছানোর দরকার না থাকলে, প্রোগ্রামটি বন্ধ করুন বা ফায়ারওয়ালে পোর্টটি ব্লক করুন।",
+  "Install updates automatically": "স্বয়ংক্রিয়ভাবে আপডেট ইনস্টল করুন",
+  "New versions download in the background and replace these files when Porter restarts. The data folder stays.": "নতুন সংস্করণ ব্যাকগ্রাউন্ডে ডাউনলোড হয় এবং Porter আবার চালু হলে এই ফাইলগুলোর জায়গা নেয়। ডেটা ফোল্ডারটি থেকে যায়।",
+  "New versions download in the background and install when Porter restarts.": "নতুন সংস্করণ ব্যাকগ্রাউন্ডে ডাউনলোড হয় এবং Porter আবার চালু হলে ইনস্টল হয়।",
+  "Version {version} is ready to install": "সংস্করণ {version} ইনস্টলের জন্য প্রস্তুত",
+  "Downloading {version}…": "{version} ডাউনলোড হচ্ছে…",
+  "Restart now": "এখনই রিস্টার্ট করুন",
+  "Close to tray": "বন্ধ করলে ট্রেতে পাঠান",
+  "The close button hides Porter to the system tray. Click the tray icon to bring it back, or right-click it to quit.": "বন্ধ করার বোতাম Porter-কে সিস্টেম ট্রেতে লুকিয়ে রাখে। ফিরিয়ে আনতে ট্রে আইকনে ক্লিক করুন, অথবা বের হতে তাতে রাইট-ক্লিক করুন।",
+  "The update is ready. Porter restarts to install it.": "আপডেট প্রস্তুত। এটি ইনস্টল করতে Porter রিস্টার্ট হবে।",
+  "Restart to update": "আপডেট করতে রিস্টার্ট করুন",
+  "You have {version}. Porter downloads the update and installs it when it restarts; your pinned ports and settings are kept.": "আপনার কাছে {version} আছে। Porter আপডেটটি ডাউনলোড করে এবং রিস্টার্টের সময় ইনস্টল করে; আপনার পিন করা পোর্ট ও সেটিংস থেকে যায়।",
+  "Downloading…": "ডাউনলোড হচ্ছে…",
+  "Install": "ইনস্টল করুন"
 }

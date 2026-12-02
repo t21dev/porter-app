@@ -449,5 +449,18 @@
   "Lets the app find or stream to your other devices on the local network. Turn that feature off in the app if you don't use it.": "Permite que o aplicativo encontre seus outros dispositivos na rede local ou transmita para eles. Desative esse recurso no aplicativo se você não o usa.",
   "Part of the operating system. Its firewall normally blocks this from outside; leave it unless you know you don't need it.": "Faz parte do sistema operacional. O firewall dele normalmente bloqueia isso de fora; deixe como está, a menos que saiba que não precisa.",
   "Check what this program is. If it's a dev server or an internal tool, bind it to 127.0.0.1.": "Verifique que programa é este. Se for um servidor de desenvolvimento ou uma ferramenta interna, vincule-o a 127.0.0.1.",
-  "If you don't know why it's listening, or no other device needs to reach it, stop the program or block the port in the firewall.": "Se você não sabe por que ele está em escuta, ou nenhum outro dispositivo precisa acessá-lo, encerre o programa ou bloqueie a porta no firewall."
+  "If you don't know why it's listening, or no other device needs to reach it, stop the program or block the port in the firewall.": "Se você não sabe por que ele está em escuta, ou nenhum outro dispositivo precisa acessá-lo, encerre o programa ou bloqueie a porta no firewall.",
+  "Install updates automatically": "Instalar atualizações automaticamente",
+  "New versions download in the background and replace these files when Porter restarts. The data folder stays.": "As novas versões são baixadas em segundo plano e substituem estes arquivos quando o Porter reinicia. A pasta de dados é mantida.",
+  "New versions download in the background and install when Porter restarts.": "As novas versões são baixadas em segundo plano e instaladas quando o Porter reinicia.",
+  "Version {version} is ready to install": "A versão {version} está pronta para instalar",
+  "Downloading {version}…": "Baixando {version}…",
+  "Restart now": "Reiniciar agora",
+  "Close to tray": "Fechar para a bandeja",
+  "The close button hides Porter to the system tray. Click the tray icon to bring it back, or right-click it to quit.": "O botão de fechar esconde o Porter na bandeja do sistema. Clique no ícone da bandeja para trazê-lo de volta, ou clique com o botão direito para sair.",
+  "The update is ready. Porter restarts to install it.": "A atualização está pronta. O Porter reinicia para instalá-la.",
+  "Restart to update": "Reiniciar para atualizar",
+  "You have {version}. Porter downloads the update and installs it when it restarts; your pinned ports and settings are kept.": "Você tem a {version}. O Porter baixa a atualização e a instala ao reiniciar; suas portas fixadas e configurações são mantidas.",
+  "Downloading…": "Baixando…",
+  "Install": "Instalar"
 }

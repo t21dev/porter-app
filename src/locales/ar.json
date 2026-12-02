@@ -450,5 +450,18 @@
   "Lets the app find or stream to your other devices on the local network. Turn that feature off in the app if you don't use it.": "يتيح للتطبيق العثور على أجهزتك الأخرى على الشبكة المحلية أو البث إليها. أوقف هذه الميزة في التطبيق إن كنت لا تستخدمها.",
   "Part of the operating system. Its firewall normally blocks this from outside; leave it unless you know you don't need it.": "جزء من نظام التشغيل. عادةً ما يحظره جدار الحماية من الخارج؛ اتركه ما لم تكن متأكدًا من عدم حاجتك إليه.",
   "Check what this program is. If it's a dev server or an internal tool, bind it to 127.0.0.1.": "تحقق من ماهية هذا البرنامج. إن كان خادم تطوير أو أداة داخلية، فاربطه بـ 127.0.0.1.",
-  "If you don't know why it's listening, or no other device needs to reach it, stop the program or block the port in the firewall.": "إن كنت لا تعرف سبب استماعه، أو لا يحتاج أي جهاز آخر إلى الوصول إليه، فأوقف البرنامج أو احظر المنفذ في جدار الحماية."
+  "If you don't know why it's listening, or no other device needs to reach it, stop the program or block the port in the firewall.": "إن كنت لا تعرف سبب استماعه، أو لا يحتاج أي جهاز آخر إلى الوصول إليه، فأوقف البرنامج أو احظر المنفذ في جدار الحماية.",
+  "Install updates automatically": "تثبيت التحديثات تلقائيًا",
+  "New versions download in the background and replace these files when Porter restarts. The data folder stays.": "تُنزَّل الإصدارات الجديدة في الخلفية وتحل محل هذه الملفات عند إعادة تشغيل Porter. يبقى مجلد البيانات كما هو.",
+  "New versions download in the background and install when Porter restarts.": "تُنزَّل الإصدارات الجديدة في الخلفية وتُثبَّت عند إعادة تشغيل Porter.",
+  "Version {version} is ready to install": "الإصدار {version} جاهز للتثبيت",
+  "Downloading {version}…": "جارٍ تنزيل {version}…",
+  "Restart now": "إعادة التشغيل الآن",
+  "Close to tray": "الإغلاق إلى علبة النظام",
+  "The close button hides Porter to the system tray. Click the tray icon to bring it back, or right-click it to quit.": "يُخفي زر الإغلاق Porter في علبة النظام. انقر على أيقونته هناك لإعادته، أو انقر عليها بزر الماوس الأيمن للخروج.",
+  "The update is ready. Porter restarts to install it.": "التحديث جاهز. سيُعاد تشغيل Porter لتثبيته.",
+  "Restart to update": "أعد التشغيل للتحديث",
+  "You have {version}. Porter downloads the update and installs it when it restarts; your pinned ports and settings are kept.": "لديك الإصدار {version}. يُنزّل Porter التحديث ويثبّته عند إعادة التشغيل، وتبقى منافذك المثبّتة وإعداداتك كما هي.",
+  "Downloading…": "جارٍ التنزيل…",
+  "Install": "تثبيت"
 }

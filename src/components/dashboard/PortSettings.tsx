@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils';
 import { isMac } from '@/lib/platform';
 import { UI_SCALES, useUiScaleStore } from '@/store/uiScaleStore';
 import { useScanStore } from '@/store/scanStore';
+import { useTrayStore } from '@/store/trayStore';
 import { MAX_PINNED_PORTS, usePinStore } from '@/store/pinStore';
 import { getCliStatus, setCliOnPath, type CliStatus } from '@/lib/tauri';
 import {
@@ -39,6 +40,7 @@ const SECTIONS: { id: SectionId; label: string; icon: LucideIcon }[] = [
 const SETTINGS: { id: string; section: SectionId; title: string; keywords: string }[] = [
   { id: 'language', section: 'appearance', title: m('Language'), keywords: 'translate translation locale english' },
   { id: 'interface-size', section: 'appearance', title: m('Interface size'), keywords: 'zoom scale text font bigger smaller' },
+  { id: 'close-to-tray', section: 'appearance', title: m('Close to tray'), keywords: 'system tray minimize minimise background hide notification area quit' },
   { id: 'pinned-only', section: 'list', title: m('Only show pinned ports'), keywords: 'hide other ports filter shorter' },
   { id: 'show-connections', section: 'list', title: m('Show outgoing connections'), keywords: 'established client sockets' },
   { id: 'show-udp', section: 'list', title: m('Show UDP ports'), keywords: 'dns vpn sockets protocol' },
@@ -253,6 +255,7 @@ function SwitchRow({
 function AppearanceSection({ flash }: { flash: string | null }) {
   const { scale, setScale } = useUiScaleStore();
   const activeScale = UI_SCALES.find((s) => s.value === scale) ?? UI_SCALES[1];
+  const { closeToTray, setCloseToTray } = useTrayStore();
 
   return (
     <>
@@ -301,6 +304,19 @@ function AppearanceSection({ flash }: { flash: string | null }) {
         })}
       </p>
     </SettingBlock>
+    {!isMac && (
+      <SwitchRow
+        id="close-to-tray"
+        flash={flash}
+        title={t('Close to tray')}
+        on={closeToTray}
+        onToggle={() => setCloseToTray(!closeToTray)}
+      >
+        <p className="mt-0.5 text-[12px] text-muted-foreground">
+          {t('The close button hides Porter to the system tray. Click the tray icon to bring it back, or right-click it to quit.')}
+        </p>
+      </SwitchRow>
+    )}
     </>
   );
 }
