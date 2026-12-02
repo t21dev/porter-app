@@ -450,5 +450,18 @@
   "Lets the app find or stream to your other devices on the local network. Turn that feature off in the app if you don't use it.": "ایپ کو مقامی نیٹ ورک پر آپ کے دوسرے آلات تلاش کرنے یا ان پر اسٹریم کرنے دیتا ہے۔ اگر استعمال نہیں کرتے تو ایپ میں یہ فیچر بند کریں۔",
   "Part of the operating system. Its firewall normally blocks this from outside; leave it unless you know you don't need it.": "آپریٹنگ سسٹم کا حصہ ہے۔ اس کا فائر وال عموماً اسے باہر سے روکتا ہے؛ اسے رہنے دیں جب تک آپ کو یقین نہ ہو کہ اس کی ضرورت نہیں۔",
   "Check what this program is. If it's a dev server or an internal tool, bind it to 127.0.0.1.": "دیکھیں کہ یہ کون سا پروگرام ہے۔ اگر یہ ڈیولپمنٹ سرور یا اندرونی ٹول ہے تو اسے 127.0.0.1 سے باندھیں۔",
-  "If you don't know why it's listening, or no other device needs to reach it, stop the program or block the port in the firewall.": "اگر آپ نہیں جانتے کہ یہ کیوں سن رہا ہے، یا کسی دوسرے آلے کو اس تک پہنچنے کی ضرورت نہیں، تو پروگرام بند کریں یا فائر وال میں پورٹ بلاک کریں۔"
+  "If you don't know why it's listening, or no other device needs to reach it, stop the program or block the port in the firewall.": "اگر آپ نہیں جانتے کہ یہ کیوں سن رہا ہے، یا کسی دوسرے آلے کو اس تک پہنچنے کی ضرورت نہیں، تو پروگرام بند کریں یا فائر وال میں پورٹ بلاک کریں۔",
+  "Install updates automatically": "اپ ڈیٹس خودکار طور پر انسٹال کریں",
+  "New versions download in the background and replace these files when Porter restarts. The data folder stays.": "نئے ورژن پس منظر میں ڈاؤن لوڈ ہوتے ہیں اور Porter کے دوبارہ شروع ہونے پر ان فائلوں کی جگہ لے لیتے ہیں۔ ڈیٹا فولڈر برقرار رہتا ہے۔",
+  "New versions download in the background and install when Porter restarts.": "نئے ورژن پس منظر میں ڈاؤن لوڈ ہوتے ہیں اور Porter کے دوبارہ شروع ہونے پر انسٹال ہو جاتے ہیں۔",
+  "Version {version} is ready to install": "ورژن {version} انسٹال کے لیے تیار ہے",
+  "Downloading {version}…": "{version} ڈاؤن لوڈ ہو رہا ہے…",
+  "Restart now": "ابھی دوبارہ شروع کریں",
+  "Close to tray": "بند کرنے پر ٹرے میں بھیجیں",
+  "The close button hides Porter to the system tray. Click the tray icon to bring it back, or right-click it to quit.": "بند کرنے کا بٹن Porter کو سسٹم ٹرے میں چھپا دیتا ہے۔ واپس لانے کے لیے ٹرے آئیکن پر کلک کریں، یا باہر نکلنے کے لیے اس پر رائٹ کلک کریں۔",
+  "The update is ready. Porter restarts to install it.": "اپ ڈیٹ تیار ہے۔ اسے انسٹال کرنے کے لیے Porter دوبارہ شروع ہوگا۔",
+  "Restart to update": "اپ ڈیٹ کے لیے دوبارہ شروع کریں",
+  "You have {version}. Porter downloads the update and installs it when it restarts; your pinned ports and settings are kept.": "آپ کے پاس {version} ہے۔ Porter اپ ڈیٹ ڈاؤن لوڈ کرتا ہے اور دوبارہ شروع ہونے پر اسے انسٹال کرتا ہے؛ آپ کے پن کیے گئے پورٹس اور سیٹنگز برقرار رہتی ہیں۔",
+  "Downloading…": "ڈاؤن لوڈ ہو رہا ہے…",
+  "Install": "انسٹال کریں"
 }

@@ -3,7 +3,62 @@ mod updater;
 
 use commands::AppState;
 use std::path::PathBuf;
-use tauri::Manager;
+use std::sync::atomic::{AtomicBool, Ordering};
+use tauri::menu::{Menu, MenuItem};
+use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
+use tauri::{AppHandle, Manager};
+
+/// Settings › Appearance › Close to tray. The frontend owns the saved value
+/// and sends it here on launch and on every change.
+static CLOSE_TO_TRAY: AtomicBool = AtomicBool::new(false);
+
+#[tauri::command]
+fn set_close_to_tray(app: AppHandle, on: bool) {
+    CLOSE_TO_TRAY.store(on, Ordering::Relaxed);
+    if let Some(tray) = app.tray_by_id("porter") {
+        let _ = tray.set_visible(on);
+    }
+}
+
+/// The tray icon behind Close to tray: hidden until the setting is on.
+/// Left-click shows the window; the menu has Show and Quit.
+fn build_tray(app: &AppHandle) -> tauri::Result<()> {
+    let show_item = MenuItem::with_id(app, "show", "Show Porter", true, None::<&str>)?;
+    let quit_item = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
+    let menu = Menu::with_items(app, &[&show_item, &quit_item])?;
+    let mut builder = TrayIconBuilder::with_id("porter")
+        .tooltip("Porter")
+        .menu(&menu)
+        .show_menu_on_left_click(false)
+        .on_menu_event(|app, event| match event.id.as_ref() {
+            "show" => show_main(app),
+            "quit" => app.exit(0),
+            _ => {}
+        })
+        .on_tray_icon_event(|tray, event| {
+            if let TrayIconEvent::Click {
+                button: MouseButton::Left,
+                button_state: MouseButtonState::Up,
+                ..
+            } = event
+            {
+                show_main(tray.app_handle());
+            }
+        });
+    if let Some(icon) = app.default_window_icon() {
+        builder = builder.icon(icon.clone());
+    }
+    builder.build(app)?.set_visible(false)
+}
+
+/// Bring the main window back from the tray.
+fn show_main(app: &AppHandle) {
+    if let Some(w) = app.get_webview_window("main") {
+        let _ = w.show();
+        let _ = w.unminimize();
+        let _ = w.set_focus();
+    }
+}
 
 /// Portable mode: a file named `portable` next to the executable keeps the
 /// app's data (settings, pinned ports) in a `data` folder beside it instead of
@@ -51,6 +106,31 @@ pub fn run() {
                 }
             };
 
+            // With Close to tray on, closing the window hides it to the tray;
+            // Quit in the tray menu exits. Minimising first pauses polling
+            // (usePorts.ts) while hidden. Without a tray icon (it failed to
+            // build) the window closes as normal, so it can't get lost.
+            {
+                let w = window.clone();
+                window.on_window_event(move |event| {
+                    if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                        if !CLOSE_TO_TRAY.load(Ordering::Relaxed)
+                            || w.app_handle().tray_by_id("porter").is_none()
+                        {
+                            return;
+                        }
+                        api.prevent_close();
+                        let _ = w.minimize();
+                        let _ = w.hide();
+                    }
+                });
+            }
+            // A missing tray (no appindicator on Linux, say) must not stop
+            // Porter from starting: the setting just has no effect then.
+            if let Err(e) = build_tray(app.handle()) {
+                eprintln!("porter: no tray icon: {e}");
+            }
+
             // The window starts hidden (see tauri.conf.json) and the frontend
             // shows it once React has painted, so launch never flashes an empty
             // frame. If the frontend never gets that far, show it anyway.
@@ -75,6 +155,7 @@ pub fn run() {
             commands::is_store_package,
             commands::get_cli_status,
             commands::set_cli_on_path,
+            set_close_to_tray,
             updater::check_latest,
             updater::update_method,
             updater::download_update,

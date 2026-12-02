@@ -449,5 +449,18 @@
   "Lets the app find or stream to your other devices on the local network. Turn that feature off in the app if you don't use it.": "Permet à l’application de trouver vos autres appareils sur le réseau local ou de diffuser vers eux. Désactivez cette fonction dans l’application si vous ne l’utilisez pas.",
   "Part of the operating system. Its firewall normally blocks this from outside; leave it unless you know you don't need it.": "Fait partie du système d’exploitation. Son pare-feu le bloque normalement depuis l’extérieur ; laissez-le, sauf si vous savez que vous n’en avez pas besoin.",
   "Check what this program is. If it's a dev server or an internal tool, bind it to 127.0.0.1.": "Vérifiez de quel programme il s’agit. Si c’est un serveur de développement ou un outil interne, liez-le à 127.0.0.1.",
-  "If you don't know why it's listening, or no other device needs to reach it, stop the program or block the port in the firewall.": "Si vous ne savez pas pourquoi il est en écoute, ou si aucun autre appareil n’a besoin de le joindre, arrêtez le programme ou bloquez le port dans le pare-feu."
+  "If you don't know why it's listening, or no other device needs to reach it, stop the program or block the port in the firewall.": "Si vous ne savez pas pourquoi il est en écoute, ou si aucun autre appareil n’a besoin de le joindre, arrêtez le programme ou bloquez le port dans le pare-feu.",
+  "Install updates automatically": "Installer les mises à jour automatiquement",
+  "New versions download in the background and replace these files when Porter restarts. The data folder stays.": "Les nouvelles versions se téléchargent en arrière-plan et remplacent ces fichiers au redémarrage de Porter. Le dossier de données est conservé.",
+  "New versions download in the background and install when Porter restarts.": "Les nouvelles versions se téléchargent en arrière-plan et s'installent au redémarrage de Porter.",
+  "Version {version} is ready to install": "La version {version} est prête à être installée",
+  "Downloading {version}…": "Téléchargement de {version}…",
+  "Restart now": "Redémarrer maintenant",
+  "Close to tray": "Fermer dans la zone de notification",
+  "The close button hides Porter to the system tray. Click the tray icon to bring it back, or right-click it to quit.": "Le bouton de fermeture masque Porter dans la zone de notification. Cliquez sur son icône pour le rouvrir, ou faites un clic droit pour quitter.",
+  "The update is ready. Porter restarts to install it.": "La mise à jour est prête. Porter redémarre pour l'installer.",
+  "Restart to update": "Redémarrer pour mettre à jour",
+  "You have {version}. Porter downloads the update and installs it when it restarts; your pinned ports and settings are kept.": "Vous avez la {version}. Porter télécharge la mise à jour et l'installe au redémarrage ; vos ports épinglés et vos réglages sont conservés.",
+  "Downloading…": "Téléchargement…",
+  "Install": "Installer"
 }

@@ -449,5 +449,18 @@
   "Lets the app find or stream to your other devices on the local network. Turn that feature off in the app if you don't use it.": "讓應用程式在區域網路中找到你的其他裝置或向其串流。如果不使用該功能，請在應用程式中將其關閉。",
   "Part of the operating system. Its firewall normally blocks this from outside; leave it unless you know you don't need it.": "屬於作業系統的一部分。系統防火牆通常會封鎖外部存取；除非確定不需要，否則請保留。",
   "Check what this program is. If it's a dev server or an internal tool, bind it to 127.0.0.1.": "請確認這是什麼程式。如果是開發伺服器或內部工具，請將其繫結到 127.0.0.1。",
-  "If you don't know why it's listening, or no other device needs to reach it, stop the program or block the port in the firewall.": "如果不知道它為何在監聽，或沒有其他裝置需要存取它，請停止該程式或在防火牆中封鎖該連接埠。"
+  "If you don't know why it's listening, or no other device needs to reach it, stop the program or block the port in the firewall.": "如果不知道它為何在監聽，或沒有其他裝置需要存取它，請停止該程式或在防火牆中封鎖該連接埠。",
+  "Install updates automatically": "自動安裝更新",
+  "New versions download in the background and replace these files when Porter restarts. The data folder stays.": "新版本會在背景下載，並在 Porter 重新啟動時取代這些檔案。資料資料夾會保留。",
+  "New versions download in the background and install when Porter restarts.": "新版本會在背景下載，並在 Porter 重新啟動時安裝。",
+  "Version {version} is ready to install": "版本 {version} 已可安裝",
+  "Downloading {version}…": "正在下載 {version}…",
+  "Restart now": "立即重新啟動",
+  "Close to tray": "關閉時縮到系統匣",
+  "The close button hides Porter to the system tray. Click the tray icon to bring it back, or right-click it to quit.": "關閉按鈕會將 Porter 隱藏到系統匣。點擊系統匣圖示可重新開啟，按右鍵可結束。",
+  "The update is ready. Porter restarts to install it.": "更新已就緒。Porter 將重新啟動以完成安裝。",
+  "Restart to update": "重新啟動以更新",
+  "You have {version}. Porter downloads the update and installs it when it restarts; your pinned ports and settings are kept.": "目前版本為 {version}。Porter 會下載更新並在重新啟動時安裝；你的釘選連接埠和設定都會保留。",
+  "Downloading…": "正在下載…",
+  "Install": "安裝"
 }

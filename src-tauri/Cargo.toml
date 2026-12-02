@@ -23,7 +23,7 @@ members = [".", "crates/porter-core", "crates/porter-cli"]
 tauri-build = { version = "2.0", features = [] }
 
 [dependencies]
-tauri = { version = "2.0", features = [] }
+tauri = { version = "2.0", features = ["tray-icon"] }
 tauri-plugin-shell = "2.0"
 # Already in the tree: checks a downloaded update against the release's
 # SHA256SUMS.txt (updater.rs).

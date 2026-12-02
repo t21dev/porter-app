@@ -449,5 +449,18 @@
   "Lets the app find or stream to your other devices on the local network. Turn that feature off in the app if you don't use it.": "アプリがローカルネットワーク上の他のデバイスを見つけたり、ストリーミングしたりするためのものです。使っていなければ、アプリでその機能をオフにしてください。",
   "Part of the operating system. Its firewall normally blocks this from outside; leave it unless you know you don't need it.": "オペレーティングシステムの一部です。通常は外部からの接続をファイアウォールがブロックします。不要だと分かっている場合を除き、そのままにしてください。",
   "Check what this program is. If it's a dev server or an internal tool, bind it to 127.0.0.1.": "このプログラムが何かを確認してください。開発サーバーや内部ツールの場合は、127.0.0.1にバインドしてください。",
-  "If you don't know why it's listening, or no other device needs to reach it, stop the program or block the port in the firewall.": "待ち受けている理由が分からない場合や、他のデバイスから接続する必要がない場合は、プログラムを停止するか、ファイアウォールでポートをブロックしてください。"
+  "If you don't know why it's listening, or no other device needs to reach it, stop the program or block the port in the firewall.": "待ち受けている理由が分からない場合や、他のデバイスから接続する必要がない場合は、プログラムを停止するか、ファイアウォールでポートをブロックしてください。",
+  "Install updates automatically": "アップデートを自動でインストール",
+  "New versions download in the background and replace these files when Porter restarts. The data folder stays.": "新しいバージョンはバックグラウンドでダウンロードされ、Porterの再起動時にこれらのファイルを置き換えます。データフォルダーはそのまま残ります。",
+  "New versions download in the background and install when Porter restarts.": "新しいバージョンはバックグラウンドでダウンロードされ、Porterの再起動時にインストールされます。",
+  "Version {version} is ready to install": "バージョン{version}をインストールする準備ができました",
+  "Downloading {version}…": "{version}をダウンロード中…",
+  "Restart now": "今すぐ再起動",
+  "Close to tray": "閉じるとトレイに格納",
+  "The close button hides Porter to the system tray. Click the tray icon to bring it back, or right-click it to quit.": "閉じるボタンでPorterをシステムトレイに隠します。トレイアイコンをクリックすると元に戻り、右クリックで終了できます。",
+  "The update is ready. Porter restarts to install it.": "アップデートの準備ができました。Porterを再起動してインストールします。",
+  "Restart to update": "再起動して更新",
+  "You have {version}. Porter downloads the update and installs it when it restarts; your pinned ports and settings are kept.": "現在のバージョンは{version}です。Porterはアップデートをダウンロードし、再起動時にインストールします。固定したポートと設定はそのまま残ります。",
+  "Downloading…": "ダウンロード中…",
+  "Install": "インストール"
 }
