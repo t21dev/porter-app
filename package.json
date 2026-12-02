@@ -6,9 +6,9 @@
   "license": "MIT",
   "description": "Website for Porter (porter.t21.dev). Prerendered React, served by Cloudflare Workers static assets.",
   "scripts": {
-    "dev": "node scripts/release.mjs && vite",
+    "dev": "node scripts/stars.mjs && node scripts/release.mjs && vite",
     "typecheck": "tsc --noEmit",
-    "build": "node scripts/release.mjs && tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build": "node scripts/stars.mjs && node scripts/release.mjs && tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy",
     "og": "node scripts/og.mjs",

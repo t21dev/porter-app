@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DEMO, DEFAULT_PORTS, FEATURES, RELEASE, SITE, installerMB, mb, type Asset, type DemoPort, PACKAGES } from "./content";
 import { Pulse, GitHub, ArrowRight, Download, Copy, Check, Search, X } from "./components/Icons";
+import { StarCount, repoLabel, useStars } from "./components/Stars";
 import { useDownload, useSystem } from "./download";
 import { AppSwitcher } from "./components/AppSwitcher";
 
 function Nav() {
+  const stars = useStars();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8);
@@ -32,8 +34,9 @@ function Nav() {
           <a href="#docker">Docker</a>
           <a href={SITE.changelog}>Changelog</a>
         </nav>
-        <a className="icon-link" href={SITE.repo} aria-label="Porter on GitHub">
+        <a className="icon-link icon-link--stars" href={SITE.repo} aria-label={repoLabel("Porter", stars)}>
           <GitHub />
+          <StarCount stars={stars} />
         </a>
         <a className="btn btn-solid btn-sm" href="#download">
           Download
@@ -218,6 +221,7 @@ function LiveBoard({ onPort }: { onPort: (p: string) => void }) {
 }
 
 function Hero() {
+  const stars = useStars();
   const dl = useDownload();
   const [port, setPort] = useState("3000");
   const onPort = useCallback((p: string) => setPort(p), []);
@@ -244,8 +248,9 @@ function Hero() {
             {dl.label}
             {dl.size && <span className="btn-meta">{dl.size} MB</span>}
           </a>
-          <a className="btn btn-ghost" href={SITE.repo}>
+          <a className="btn btn-ghost" href={SITE.repo} aria-label={repoLabel("Porter", stars)}>
             <GitHub /> View on GitHub
+            <StarCount stars={stars} />
           </a>
         </div>
         {dl.href !== "#download" && (
