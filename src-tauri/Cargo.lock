@@ -2653,7 +2653,7 @@ dependencies = [
 
 [[package]]
 name = "porter-app"
-version = "0.9.2"
+version = "0.9.3"
 dependencies = [
  "anyhow",
  "chrono",
@@ -2670,7 +2670,7 @@ dependencies = [
 
 [[package]]
 name = "porter-cli"
-version = "0.9.2"
+version = "0.9.3"
 dependencies = [
  "anyhow",
  "clap",
@@ -2683,7 +2683,7 @@ dependencies = [
 
 [[package]]
 name = "porter-core"
-version = "0.9.2"
+version = "0.9.3"
 dependencies = [
  "anyhow",
  "chrono",

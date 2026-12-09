@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.3] - 2026-12-09
+
+### Added
+- Close to tray, in Settings › Appearance on Windows and Linux. Off by
+  default. On, the close button hides Porter to the system tray instead of
+  quitting, and it stops checking ports while it's hidden. Click the tray
+  icon to bring it back, or right-click it to quit. The tray menu follows
+  Porter's language. Thanks to @thewbuk.
+- From 0.9.2, which was never published: updates install themselves.
+  Porter downloads a new version in the background, checks it against the
+  release's checksums and installs it when it restarts, and "Install
+  updates automatically" in About turns it off. The update check also asks
+  porter.t21.dev and github.com, so GitHub's request limit no longer stops
+  it.
+
 ## [0.9.2] - 2026-12-02
 
 ### Added
