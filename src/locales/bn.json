@@ -458,6 +458,8 @@
   "Restart now": "এখনই রিস্টার্ট করুন",
   "Close to tray": "বন্ধ করলে ট্রেতে পাঠান",
   "The close button hides Porter to the system tray. Click the tray icon to bring it back, or right-click it to quit.": "বন্ধ করার বোতাম Porter-কে সিস্টেম ট্রেতে লুকিয়ে রাখে। ফিরিয়ে আনতে ট্রে আইকনে ক্লিক করুন, অথবা বের হতে তাতে রাইট-ক্লিক করুন।",
+  "Show Porter": "Porter দেখান",
+  "Quit": "বের হন",
   "The update is ready. Porter restarts to install it.": "আপডেট প্রস্তুত। এটি ইনস্টল করতে Porter রিস্টার্ট হবে।",
   "Restart to update": "আপডেট করতে রিস্টার্ট করুন",
   "You have {version}. Porter downloads the update and installs it when it restarts; your pinned ports and settings are kept.": "আপনার কাছে {version} আছে। Porter আপডেটটি ডাউনলোড করে এবং রিস্টার্টের সময় ইনস্টল করে; আপনার পিন করা পোর্ট ও সেটিংস থেকে যায়।",

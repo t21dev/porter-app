@@ -458,6 +458,8 @@
   "Restart now": "Jetzt neu starten",
   "Close to tray": "In den Infobereich schließen",
   "The close button hides Porter to the system tray. Click the tray icon to bring it back, or right-click it to quit.": "Die Schließen-Schaltfläche blendet Porter in den Infobereich aus. Klicken Sie auf das Symbol im Infobereich, um es zurückzuholen, oder klicken Sie mit der rechten Maustaste darauf, um es zu beenden.",
+  "Show Porter": "Porter anzeigen",
+  "Quit": "Beenden",
   "The update is ready. Porter restarts to install it.": "Das Update ist bereit. Porter startet neu, um es zu installieren.",
   "Restart to update": "Neu starten zum Aktualisieren",
   "You have {version}. Porter downloads the update and installs it when it restarts; your pinned ports and settings are kept.": "Sie haben {version}. Porter lädt das Update herunter und installiert es beim Neustart; Ihre angehefteten Ports und Einstellungen bleiben erhalten.",

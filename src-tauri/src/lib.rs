@@ -12,20 +12,33 @@ use tauri::{AppHandle, Manager};
 /// and sends it here on launch and on every change.
 static CLOSE_TO_TRAY: AtomicBool = AtomicBool::new(false);
 
+/// `show` and `quit` are the tray menu's labels in the app's language; the
+/// frontend sends them again whenever the language changes.
 #[tauri::command]
-fn set_close_to_tray(app: AppHandle, on: bool) {
+fn set_close_to_tray(app: AppHandle, on: bool, show: Option<String>, quit: Option<String>) {
     CLOSE_TO_TRAY.store(on, Ordering::Relaxed);
     if let Some(tray) = app.tray_by_id("porter") {
+        if let (Some(show), Some(quit)) = (show, quit) {
+            if let Ok(menu) = tray_menu(&app, &show, &quit) {
+                let _ = tray.set_menu(Some(menu));
+            }
+        }
         let _ = tray.set_visible(on);
     }
 }
 
+/// Show and Quit. The ids, not the labels, are what `build_tray` matches on.
+fn tray_menu(app: &AppHandle, show: &str, quit: &str) -> tauri::Result<Menu<tauri::Wry>> {
+    let show_item = MenuItem::with_id(app, "show", show, true, None::<&str>)?;
+    let quit_item = MenuItem::with_id(app, "quit", quit, true, None::<&str>)?;
+    Menu::with_items(app, &[&show_item, &quit_item])
+}
+
 /// The tray icon behind Close to tray: hidden until the setting is on.
-/// Left-click shows the window; the menu has Show and Quit.
+/// Left-click shows the window; the menu has Show and Quit, in English until
+/// the frontend sends the translated labels.
 fn build_tray(app: &AppHandle) -> tauri::Result<()> {
-    let show_item = MenuItem::with_id(app, "show", "Show Porter", true, None::<&str>)?;
-    let quit_item = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
-    let menu = Menu::with_items(app, &[&show_item, &quit_item])?;
+    let menu = tray_menu(app, "Show Porter", "Quit")?;
     let mut builder = TrayIconBuilder::with_id("porter")
         .tooltip("Porter")
         .menu(&menu)

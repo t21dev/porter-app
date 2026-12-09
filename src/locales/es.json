@@ -458,6 +458,8 @@
   "Restart now": "Reiniciar ahora",
   "Close to tray": "Cerrar a la bandeja",
   "The close button hides Porter to the system tray. Click the tray icon to bring it back, or right-click it to quit.": "El botón de cerrar oculta Porter en la bandeja del sistema. Haz clic en el icono de la bandeja para recuperarlo, o haz clic derecho para salir.",
+  "Show Porter": "Mostrar Porter",
+  "Quit": "Salir",
   "The update is ready. Porter restarts to install it.": "La actualización está lista. Porter se reinicia para instalarla.",
   "Restart to update": "Reiniciar para actualizar",
   "You have {version}. Porter downloads the update and installs it when it restarts; your pinned ports and settings are kept.": "Tienes la {version}. Porter descarga la actualización y la instala al reiniciarse; tus puertos fijados y tu configuración se conservan.",
