@@ -459,6 +459,8 @@
   "Restart now": "ابھی دوبارہ شروع کریں",
   "Close to tray": "بند کرنے پر ٹرے میں بھیجیں",
   "The close button hides Porter to the system tray. Click the tray icon to bring it back, or right-click it to quit.": "بند کرنے کا بٹن Porter کو سسٹم ٹرے میں چھپا دیتا ہے۔ واپس لانے کے لیے ٹرے آئیکن پر کلک کریں، یا باہر نکلنے کے لیے اس پر رائٹ کلک کریں۔",
+  "Show Porter": "Porter دکھائیں",
+  "Quit": "باہر نکلیں",
   "The update is ready. Porter restarts to install it.": "اپ ڈیٹ تیار ہے۔ اسے انسٹال کرنے کے لیے Porter دوبارہ شروع ہوگا۔",
   "Restart to update": "اپ ڈیٹ کے لیے دوبارہ شروع کریں",
   "You have {version}. Porter downloads the update and installs it when it restarts; your pinned ports and settings are kept.": "آپ کے پاس {version} ہے۔ Porter اپ ڈیٹ ڈاؤن لوڈ کرتا ہے اور دوبارہ شروع ہونے پر اسے انسٹال کرتا ہے؛ آپ کے پن کیے گئے پورٹس اور سیٹنگز برقرار رہتی ہیں۔",

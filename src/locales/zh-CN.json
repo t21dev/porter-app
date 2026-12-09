@@ -458,6 +458,8 @@
   "Restart now": "立即重启",
   "Close to tray": "关闭时最小化到托盘",
   "The close button hides Porter to the system tray. Click the tray icon to bring it back, or right-click it to quit.": "关闭按钮会将 Porter 隐藏到系统托盘。点击托盘图标可重新打开，右键点击可退出。",
+  "Show Porter": "显示 Porter",
+  "Quit": "退出",
   "The update is ready. Porter restarts to install it.": "更新已就绪。Porter 将重启以完成安装。",
   "Restart to update": "重启以更新",
   "You have {version}. Porter downloads the update and installs it when it restarts; your pinned ports and settings are kept.": "当前版本为 {version}。Porter 会下载更新并在重启时安装；你的固定端口和设置都会保留。",

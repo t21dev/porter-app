@@ -458,6 +458,8 @@
   "Restart now": "अभी पुनः आरंभ करें",
   "Close to tray": "बंद करने पर ट्रे में भेजें",
   "The close button hides Porter to the system tray. Click the tray icon to bring it back, or right-click it to quit.": "बंद करने का बटन Porter को सिस्टम ट्रे में छिपा देता है। वापस लाने के लिए ट्रे आइकन पर क्लिक करें, या बाहर निकलने के लिए उस पर राइट-क्लिक करें।",
+  "Show Porter": "Porter दिखाएँ",
+  "Quit": "बाहर निकलें",
   "The update is ready. Porter restarts to install it.": "अपडेट तैयार है। इसे इंस्टॉल करने के लिए Porter पुनः आरंभ होगा।",
   "Restart to update": "अपडेट के लिए पुनः आरंभ करें",
   "You have {version}. Porter downloads the update and installs it when it restarts; your pinned ports and settings are kept.": "आपके पास {version} है। Porter अपडेट डाउनलोड करता है और पुनः आरंभ होने पर उसे इंस्टॉल करता है; आपके पिन किए गए पोर्ट और सेटिंग्स बनी रहती हैं।",

@@ -458,6 +458,8 @@
   "Restart now": "Redémarrer maintenant",
   "Close to tray": "Fermer dans la zone de notification",
   "The close button hides Porter to the system tray. Click the tray icon to bring it back, or right-click it to quit.": "Le bouton de fermeture masque Porter dans la zone de notification. Cliquez sur son icône pour le rouvrir, ou faites un clic droit pour quitter.",
+  "Show Porter": "Afficher Porter",
+  "Quit": "Quitter",
   "The update is ready. Porter restarts to install it.": "La mise à jour est prête. Porter redémarre pour l'installer.",
   "Restart to update": "Redémarrer pour mettre à jour",
   "You have {version}. Porter downloads the update and installs it when it restarts; your pinned ports and settings are kept.": "Vous avez la {version}. Porter télécharge la mise à jour et l'installe au redémarrage ; vos ports épinglés et vos réglages sont conservés.",

@@ -458,6 +458,8 @@
   "Restart now": "今すぐ再起動",
   "Close to tray": "閉じるとトレイに格納",
   "The close button hides Porter to the system tray. Click the tray icon to bring it back, or right-click it to quit.": "閉じるボタンでPorterをシステムトレイに隠します。トレイアイコンをクリックすると元に戻り、右クリックで終了できます。",
+  "Show Porter": "Porterを表示",
+  "Quit": "終了",
   "The update is ready. Porter restarts to install it.": "アップデートの準備ができました。Porterを再起動してインストールします。",
   "Restart to update": "再起動して更新",
   "You have {version}. Porter downloads the update and installs it when it restarts; your pinned ports and settings are kept.": "現在のバージョンは{version}です。Porterはアップデートをダウンロードし、再起動時にインストールします。固定したポートと設定はそのまま残ります。",
