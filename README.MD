@@ -66,6 +66,11 @@ A sleek, fast, and secure desktop port monitoring application built with Tauri, 
 
 ## 📦 Installation
 
+> [!IMPORTANT]
+> **Porter is not malware.** Windows Defender, SmartScreen, macOS or another antivirus may warn about or block the download. For files from our [Releases page](https://github.com/t21dev/porter-app/releases), that is a false positive: they aren't code-signed yet, and security tools often distrust new, unsigned apps.
+>
+> Porter is open source, and its downloads are built from this repository's code by GitHub Actions. To be sure you have the real file, compare its SHA-256 with `SHA256SUMS.txt` in the same release. [Why aren't the downloads signed?](#why-arent-the-downloads-signed)
+
 ### Microsoft Store (Windows)
 
 **Windows:** the easiest way is the [Microsoft Store](https://apps.microsoft.com/detail/9N1Q6KGF676M). The Store build is signed, so SmartScreen doesn't warn, and the Store keeps it up to date.
