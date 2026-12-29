@@ -1,0 +1,32 @@
+// The version block of porter.exe, the terminal version. Product name and
+// version match the desktop app's, which code signing requires.
+// build.rs defines PORTER_V1..PORTER_V3 and PORTER_VERSION from Cargo.toml.
+#include <winver.h>
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION PORTER_V1,PORTER_V2,PORTER_V3,0
+PRODUCTVERSION PORTER_V1,PORTER_V2,PORTER_V3,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", "Porter in the terminal"
+            VALUE "FileVersion", PORTER_VERSION
+            VALUE "InternalName", "porter"
+            VALUE "LegalCopyright", "MIT License"
+            VALUE "OriginalFilename", "porter.exe"
+            VALUE "ProductName", "Porter"
+            VALUE "ProductVersion", PORTER_VERSION
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

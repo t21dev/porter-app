@@ -18,3 +18,7 @@ ratatui = "0.29"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 sysinfo = "0.40"
+
+[build-dependencies]
+# Already in the tree through Tauri: the version block of porter.exe.
+embed-resource = "3.0"

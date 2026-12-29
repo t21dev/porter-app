@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Windows shows the product name and version of `porter.exe`, the terminal
+  version, in its file properties.
+
 ## [0.9.3] - 2026-12-09
 
 ### Added
