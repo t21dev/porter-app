@@ -146,7 +146,8 @@ which Windows 10 and 11 already have.
 The builds are not code-signed yet, so on first run SmartScreen may show
 "Windows protected your PC": click More info, then Run anyway. Each release
 lists the SHA-256 checksum of every download in `SHA256SUMS.txt`, so you can
-check what you installed.
+check what you installed. The [Code signing policy](CODE_SIGNING.md) says how
+signed builds will work.
 
 #### macOS Installation Note
 

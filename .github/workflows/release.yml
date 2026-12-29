@@ -58,6 +58,9 @@ jobs:
           \`xattr -dr com.apple.quarantine /Applications/Porter.app\` once,
           or macOS reports the app as damaged and won't open it.
 
+          The Windows downloads aren't code-signed yet. Code signing policy:
+          https://github.com/t21dev/porter-app/blob/main/CODE_SIGNING.md
+
           ## 🚀 Installation
           Installation guide: https://github.com/t21dev/porter-app#-installation
           EOF
